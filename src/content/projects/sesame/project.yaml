@@ -1,0 +1,38 @@
+name: Sesame
+group: robots
+order: 9
+line:
+  en: Somebody else's robot dog with a new brain from us.
+  es: El perro robot de otra persona con un cerebro nuevo hecho aquí.
+about:
+  en: Dorian Todd's Sesame is a small open dog with eight servos and a face. We kept the body and wrote new firmware in Rust and a phone app to drive it.
+  es: Sesame, de Dorian Todd, es un perro pequeño y abierto con ocho servos y una cara. Conservamos el cuerpo y le escribimos firmware nuevo en Rust y una app para manejarlo.
+today:
+  en: The firmware and the app are written. The bench tests have not been recorded yet. Our code is not public yet either.
+  es: El firmware y la app están escritos. Las pruebas de banco aún no están registradas. Nuestro código tampoco es público todavía.
+checked: 2026-12-25
+cover:
+  file: ./gait.jpg
+  alt: { en: "Drawing of the eight servos of Sesame on a plate, each with its horn at a different angle.", es: "Dibujo de los ocho servos de Sesame sobre una placa, cada uno con su brazo en un ángulo distinto." }
+story:
+  - title: { en: A face of single dots, es: Una cara de puntos }
+    text:
+      en: The display has 128 by 64 dots and each one is on or off. The face is drawn on the robot, on the same chip that moves the legs.
+      es: La pantalla tiene 128 por 64 puntos y cada uno está encendido o apagado. La cara se dibuja en el robot, en el mismo chip que mueve las patas.
+    show:
+      picture:
+        file: ./face.jpg
+        alt: { en: "Drawing of the small display of Sesame wired to its computer board.", es: "Dibujo de la pequeña pantalla de Sesame conectada a su placa." }
+  - title: { en: It walks, es: Camina }
+    text:
+      en: Eight servos, six frames, one gait.
+      es: Ocho servos, seis cuadros, una marcha.
+    show:
+      footage: walk
+      wanted: { en: "Sesame crosses the desk with our firmware.", es: "Sesame cruza el escritorio con nuestro firmware." }
+numbers:
+  - { value: "8", what: { en: servos, es: servos }, from: counted }
+  - { value: 128 × 64, what: { en: dots in its face, es: puntos en su cara }, from: datasheet }
+credits:
+  en: Sesame is designed by Dorian Todd (github.com/dorianborian/sesame-robot, Apache-2.0).
+  es: Sesame es un diseño de Dorian Todd (github.com/dorianborian/sesame-robot, Apache-2.0).

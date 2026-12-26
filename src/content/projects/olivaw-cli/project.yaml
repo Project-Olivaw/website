@@ -1,0 +1,12 @@
+name: olivaw-cli
+group: tools
+order: 28
+line:
+  en: Copies tested Rust parts into your own robot's code.
+  es: Copia piezas de Rust probadas al código de tu robot.
+today:
+  en: Early.
+  es: En sus comienzos.
+checked: 2026-12-25
+repository: olivaw-cli
+licence: MIT

@@ -1,0 +1,53 @@
+---
+/** E.S.T.E.L. balancing: the robot's equations and its two controllers, and somebody to push it. */
+import Still from '../../components/Still.astro';
+import type { Speech } from '../../i18n';
+import { allProjects, modelOf } from '../../lib/projects';
+
+interface Props { speech: Speech }
+const { speech: { t } } = Astro.props;
+const project = (await allProjects()).find((p) => p.id === 'estel')!;
+---
+<div class="push" data-piece="push" data-set={JSON.stringify({ model: modelOf(project), real: project.data.model!.real })}>
+  <div class="inside frame">
+    <div class="picture">
+      <Still {project} look="now" alt={t.project.still(project.data.name)} sizes="(min-width: 60rem) 56vw, 100vw" class="still" />
+      <canvas data-at="canvas" tabindex="0" role="img" aria-label={t.project.model(project.data.name)}></canvas>
+    </div>
+    <div class="words"><slot /></div>
+    <div class="controls">
+      <div class="switches">
+        <button class="action" type="button" data-push="-0.28">{t.push.push}</button>
+        <button class="switch" type="button" data-push="-1.05">{t.push.hard}</button>
+        <button class="switch" type="button" data-at="again">{t.push.again}</button>
+      </div>
+      <div class="switches" role="group" aria-label={t.push.label}>
+        <button class="switch" type="button" data-controller="lqr" aria-pressed="true">{t.push.lqr}</button>
+        <button class="switch" type="button" data-controller="pid" aria-pressed="false">{t.push.pid}</button>
+      </div>
+      <div class="curve" data-only="live">
+        <canvas class="chart" data-at="chart" aria-hidden="true"></canvas>
+        <p class="numbers"><b data-at="lean">0.0°</b> {t.push.lean}</p>
+      </div>
+      <p class="note" aria-live="polite"><span data-at="fell" hidden>{t.push.fell}</span></p>
+    </div>
+  </div>
+</div>
+<style>
+  .inside { display: grid; grid-template: 'picture words' auto 'picture controls' 1fr / minmax(0, 7fr) minmax(0, 5fr); gap: 2rem clamp(1rem, 3vw, 3rem); }
+  .words { grid-area: words; padding-top: clamp(0rem, 5vw, 5rem); }
+  .controls { grid-area: controls; display: grid; gap: 0.75rem; align-content: start; }
+  .picture { grid-area: picture; position: relative; height: min(48rem, 84svh); }
+  .picture canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+  .picture :global(.still) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 300ms; }
+  [data-live='yes'] .picture :global(.still) { opacity: 0; }
+  .curve { display: flex; align-items: end; gap: 1.5rem; margin-top: 1rem; }
+  .chart { flex: 1; width: 0; height: 7.5rem; }
+  .curve p { min-width: 5.5rem; }
+  b { display: block; font: 800 var(--medium) / 1.1 var(--display); }
+  .note { min-height: 3.1em; }
+  @media (max-width: 60rem) {
+    .inside { grid-template: 'words' 'picture' 'controls' / minmax(0, 1fr); gap: 1rem; }
+    .picture { height: min(34rem, 108vw); }
+  }
+</style>

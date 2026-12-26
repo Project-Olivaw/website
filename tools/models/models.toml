@@ -1,0 +1,104 @@
+# What goes into each robot's model.parts. Patterns are regular expressions that must match the start of a part's name; the first one wins.
+#   step     STEP assemblies in the robot's repository        drop     parts nobody would see (they still exist in the robot)
+#   body     what moves together                              explode  where a part goes when the robot comes apart, in millimetres
+#            left out: every part moves away from the middle, by how far it is from it
+#   limit    most triangles for one part                      colour   only where the manual's colour does not fit
+
+[potro]
+repo = "potro"
+step = ["hardware/cad/model/walker-assembly-hull.step"]
+drop = ["chain_pin", "brg_623"]
+limit = [["coupler", 420], ["chain_link", 260], ["pin_spacer", 90]]
+explode = [
+  ["hull_inlay", [0, 0, 118]], ["hull_status", [0, 0, 118]], ["hull_caps", [0, 0, 118]], ["hull_name_plate", [0, 0, 100]], ["hull_model_plate", [0, 0, 100]],
+  ["hull_front", [34, 0, 92]], ["hull_rear", [-34, 0, 92]], ["hull_spine", [0, 0, 128]], ["hull_mast", [0, 0, 128]],
+  ["hull_deck", [0, 0, 58]], ["hull_head|hull_bezel|hull_eye", [74, 0, 26]],
+  ["hull_battery_spacer", [0, 0, -46]], ["battery_tray", [0, 0, -72]], ["hull_chin", [0, 0, -92]], ["hull_keel", [0, 0, 0]],
+]
+
+[buho]
+repo = "buho"
+step = ["hardware/cad/buho-assembly.step"]
+drop = ["ins_", "m2_", "ref_capacitor"]
+limit = [["ref_loom", 700], ["pcb_s2_mini", 260], ["pcb_display", 220], ["scr", 120], ["brg", 200]]
+body = [
+  ["skull|eye_frame|iris|crown|brow|tuft|beak|jaw|mask|pcb_display|scr16_face|scr8_jaw|scr10_crown|ref_servo_pitch", "head"],
+  ["turntable|arm_|ear_|feather|ref_horn_pitch|scr16_arm|scr10_pivot|brg_|ref_loom|grommet", "neck"],
+]
+explode = [
+  ["brow", [46, 0, 40]], ["beak", [70, 0, -8]], ["mask", [44, 0, 0]], ["eye_frame", [58, 0, 0]], ["scr16_face", [96, 0, 0]], ["pcb_display", [24, 0, 0]], ["iris", [34, 0, 0]],
+  ["crown|scr10_crown", [0, 0, 58]], ["tuft", [0, 0, 70]], ["jaw|scr8_jaw", [0, 0, -24]], ["ref_servo_pitch", [-34, 0, 0]],
+  ["arm_left|ear_disc_left|scr16_arm_left", [0, 34, 0]], ["arm_right|ear_disc_right|scr16_arm_right", [0, -34, 0]], ["ear_cap_left", [0, 58, 0]], ["ear_cap_right", [0, -58, 0]], ["feather", [-40, 0, 10]],
+  ["retainer|scr10_ring|slide_ring", [0, 0, -14]], ["shell|breast|name_plate|scr8_breast", [0, 0, -44]], ["toe", [0, 0, -44]],
+  ["pcb_s2|board_clamp|scr8_clamp|ref_servo_yaw|ref_horn_yaw|ref_plug|coin", [0, 0, -74]], ["bottom_plate|scr10_plate|foot_ring", [0, 0, -104]],
+]
+
+[estel]
+repo = "estel"
+step = ["hardware/cad/estel-shell-assembly.step"]
+drop = ["ins_", "m2_", "scr8_motor"]
+limit = [["sh_sleeve", 1600], ["pcb_imu", 160], ["scr", 110]]
+body = [["(wheel|tyre|sh_wheel_cover|ref_motor)_L$", "wheel_left"], ["(wheel|tyre|sh_wheel_cover)_R$", "wheel_right"]]
+explode = [
+  ["sh_antenna", [0, 0, 190]], ["sh_(lens|visor|window_bezel)", [96, 0, 150]], ["pcb_oled", [62, 0, 150]], ["sh_(head|band_crown)|scr8_head", [0, 0, 150]], ["sh_neck", [0, 0, 104]],
+  ["sh_(pauldron|shoulder_plate|stencil_e01).*_?L|scr16_shoulder_L", [0, 96, 60]], ["sh_(pauldron|shoulder_plate).*R|scr16_shoulder_R", [0, -96, 60]],
+  ["sh_(arm|elbow|forearm|hand|sleeve).*L|scr10_arm_L", [0, 70, 10]], ["sh_(arm|elbow|forearm|hand|sleeve).*R|scr10_arm_R", [0, -70, 10]],
+  ["sh_(torso|band_chest|name_plate|voice_box|hazard|stencil|model)", [74, 0, 58]], ["sh_(backpack|band_back|battery_door)|scr10_pack|scr8_door", [-92, 0, 50]],
+  ["sh_(belly|skid)|scr8_(chin|foot)", [60, 0, -24]], ["sh_fender_L", [0, 60, -10]], ["sh_fender_R", [0, -60, -10]],
+  ["(wheel|tyre)_L|scr10_wheel_L", [0, 62, -40]], ["(wheel|tyre)_R|scr10_wheel_R", [0, -62, -40]], ["sh_wheel_cover_L", [0, 110, -40]], ["sh_wheel_cover_R", [0, -110, -40]],
+  ["side_plate_L", [0, 34, 0]], ["side_plate_R", [0, -34, 0]], ["ref_motor_L", [0, 16, -30]], ["ref_motor_R", [0, -16, -30]],
+  ["top_plate|board_clamp|pcb|blk|scr8_clamp", [0, 0, 34]], ["bat|ref_strap|ref_switch|scr10_tray", [-40, 0, -6]],
+]
+
+[olivaw-rover]
+repo = "olivaw-rover"
+step = ["hardware/cad/olivaw-rover-assembly.step", "hardware/cad/olivaw-rover-shell.step"]
+drop = ["blk_imu"]
+limit = [["pcb_buck5a", 240], ["pcb_bts7960", 120], ["pcb_imu", 160], ["pcb_mp1584", 160], ["pcb_esp32", 260], ["pcb_jetson", 260], ["ref_motor", 180], ["bat_", 160]]
+body = [
+  ["(wheel_fl|tyre_fl|shell_hub_cap_lf)", "wheel_fl"], ["(wheel_fr|tyre_fr|shell_hub_cap_rf)", "wheel_fr"],
+  ["(wheel_rl|tyre_rl|shell_hub_cap_lb)", "wheel_rl"], ["(wheel_rr|tyre_rr|shell_hub_cap_rb)", "wheel_rr"], ["ref_lidar", "lidar"],
+]
+explode = [
+  ["shell_(mast|visor|brow|lamp|diffuser)", [20, 0, 190]], ["shell_wing.*_l|shell_wing.*_l_.*", [-20, 60, 160]], ["shell_wing.*_r|shell_wing.*_r_.*", [-20, -60, 160]],
+  ["shell_(hull|tag|collar|model)", [-30, 0, 126]], ["shell_(glacis|eye|nose|voice)|ref_eye|ref_voice", [104, 0, 44]], ["shell_splitter", [120, 0, -20]], ["shell_tail", [-104, 0, 40]],
+  ["shell_(skirt|name)_l", [0, 96, 16]], ["shell_(skirt|name)_r", [0, -96, 16]],
+  ["ref_lidar|lidar_tower", [0, 0, 96]], ["ref_astra|astra", [60, 0, 70]], ["deck_upper|pcb_jetson|pcb_carrier|bat_compute", [0, 0, 60]], ["deck_post|pcb|ref_switch", [0, 0, 30]],
+  ["(wheel|tyre).*l", [0, 58, -20]], ["(wheel|tyre).*r", [0, -58, -20]], ["shell_hub_cap_l", [0, 104, -20]], ["shell_hub_cap_r", [0, -104, -20]],
+  ["(ref_motor|motor_mount).*l", [0, 22, -26]], ["(ref_motor|motor_mount).*r", [0, -22, -26]], ["bat_motor", [0, 0, -12]], ["chassis", [0, 0, -4]],
+]
+
+[lazaro]
+repo = "lazaro"
+step = ["hardware/cad/lazaro-assembly.step"]
+deflection = 0.15
+angle = 0.35
+body = [["ref_horn_j1|bracket|ref_servo_j2", "lower"], ["ref_horn_j2|arm", "upper"]]
+explode = [["arm_plate", [0, -34, 74]], ["arm", [0, 0, 74]], ["ref_horn_j2", [0, -16, 46]], ["ref_servo_j2", [0, 0, 46]], ["bracket", [0, 0, 24]], ["ref_horn_j1", [0, 0, 8]], ["ref_servo_j1", [0, 0, -8]], ["base", [0, 0, -34]]]
+
+[olivaw-minidrone]
+repo = "olivaw-minidrone"
+step = ["hardware/cad/olivaw-minidrone-assembly.step"]
+drop = ["ins_", "rig_", "brg_", "solder_jig", "scr", "pcb_bare", "stp_"]
+deflection = 0.15
+body = [["ref_prop_1", "prop_1"], ["ref_prop_2", "prop_2"], ["ref_prop_3", "prop_3"], ["ref_prop_4", "prop_4"]]
+explode = [["ref_prop", [0, 0, 64]], ["guard", [0, 0, 34]], ["pcb_devkit|blk_header", [0, 0, 26]], ["pcb_imu", [0, 0, 12]], ["ref_motor|ref_ring", [0, 0, -26]], ["bat", [0, 0, -52]], ["pcb_foot", [0, 0, -12]]]
+
+[olivaw-drone]
+repo = "olivaw-drone"
+step = ["hardware/cad/olivaw-drone-assembly.step"]
+drop = ["ins_", "rig_", "brg_", "scr"]
+deflection = 0.2
+body = [["ref_prop_1", "prop_1"], ["ref_prop_2", "prop_2"], ["ref_prop_3", "prop_3"], ["ref_prop_4", "prop_4"]]
+explode = [["ref_prop", [0, 0, 66]], ["guard", [0, 0, 34]], ["blk", [0, 0, 20]], ["ref_motor", [0, 0, -26]], ["stp", [0, 0, -40]], ["bat", [0, 0, -62]], ["pcb_foot", [0, 0, -14]]]
+
+[so100-tools]                   # one wrist with the fingers on it, in the rack: the coupling is the idea. The other six tools stay in the repository
+repo = "so100-tools"
+step = ["hardware/cad/so100-tools-assembly.step"]
+drop = ["tool_(?!fingers)", "test_", "hand_", "cam_", "ins_", "m2_", "scr8_(vee|finray|door)"]
+limit = [["motor_6", 220], ["scr", 110]]
+deflection = 0.2
+explode = [
+  ["tool_fingers_fixed", [26, 0, 78]], ["tool_fingers_moving", [-26, 0, 78]], ["arm_latch_fixed", [46, 0, 22]], ["arm_latch_moving", [-46, 0, 22]],
+  ["rack", [0, -84, 26]], ["scr8_rack", [0, -84, 0]], ["arm_door", [58, 0, -20]], ["arm_knuckle|scr6_knuckle", [-34, 0, 0]], ["motor_6", [0, 62, 0]], ["scr6_roll", [0, 0, -40]], ["arm_body", [0, 0, 0]],
+]

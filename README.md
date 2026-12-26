@@ -1,134 +1,56 @@
-# Project Olivaw Website
+# Project Olivaw, the website
 
-Landing page for Project Olivaw: copy-paste Rust components for robotics and embedded systems, inspired by the "you own the code" philosophy.
+The page of [Project Olivaw](https://github.com/Project-Olivaw), a one-person workshop for open source robots. It will live at
+<https://polivaw.grisu.co>.
 
-This project replaces the Astro starter template with a complete marketing site built using Astro + Tailwind CSS v4.
+The idea of the design: **what exists is in colour, what does not is still a drawing.** The robots on the page are their real CAD.
+When a part comes off the printer, one line in one file changes and the part gets its colour, on every page.
 
-## Overview
+## Run it
 
-- Framework: Astro 6
-- Styling: Tailwind CSS v4 (via `@tailwindcss/vite`) + custom CSS design tokens
-- Typography: Inter + JetBrains Mono (`@fontsource`)
-- Animations: native `IntersectionObserver` reveal animations (no animation library)
-- Output: static build with sitemap generation (`@astrojs/sitemap`)
-- Theme: light/dark mode with persistent localStorage toggle and anti-flash boot script
-
-Production site is configured as: `https://polivaw.grisu.co`
-
-## What Was Implemented
-
-The staged implementation follows the "Project Olivaw Website — Implementation Plan" and includes:
-
-1. Full landing page architecture (header, hero, sections, footer)
-2. Reusable UI primitives (`Button`, `Badge`, `Card`, `CodeBlock`, `Icon`, `SectionTitle`)
-3. Section components:
-   - `Hero`
-   - `About`
-   - `Features`
-   - `Projects`
-   - `GettingStarted`
-   - `Community`
-4. Type-safe component contracts in `src/types/components.ts`
-5. Global design system in `src/styles/global.css`
-6. Scroll-in animation system in `src/scripts/animations.ts`
-7. Starter cleanup (removed default Astro assets and `Welcome.astro`)
-
-## Project Structure
-
-```text
-/
-├── astro.config.mjs
-├── package.json
-├── public/
-├── src/
-│   ├── components/
-│   │   ├── layout/
-│   │   │   ├── Footer.astro
-│   │   │   ├── Header.astro
-│   │   │   └── ThemeToggle.astro
-│   │   ├── sections/
-│   │   │   ├── About.astro
-│   │   │   ├── Community.astro
-│   │   │   ├── Features.astro
-│   │   │   ├── GettingStarted.astro
-│   │   │   ├── Hero.astro
-│   │   │   └── Projects.astro
-│   │   └── ui/
-│   │       ├── Badge.astro
-│   │       ├── Button.astro
-│   │       ├── Card.astro
-│   │       ├── CodeBlock.astro
-│   │       ├── Icon.astro
-│   │       └── SectionTitle.astro
-│   ├── layouts/
-│   │   └── Layout.astro
-│   ├── pages/
-│   │   └── index.astro
-│   ├── scripts/
-│   │   └── animations.ts
-│   ├── styles/
-│   │   └── global.css
-│   └── types/
-│       └── components.ts
-└── README.md
-```
-
-## Getting Started
-
-### Requirements
-
-- Node.js `>=22.12.0`
-- pnpm
-
-### Install
-
-```bash
+```sh
 pnpm install
+pnpm dev        # http://localhost:4321
+pnpm build      # into dist/
+pnpm preview    # the built site, compressed like on a host: http://127.0.0.1:4400
+pnpm verify     # types, tests, build, links, privacy and speed. Must be green before anything goes out
 ```
 
-### Run Dev Server
+Node 22.18 or newer, and pnpm. `pnpm verify` needs Google Chrome, and `ffmpeg` for one of its tests.
 
-```bash
-pnpm dev
-```
+## Add something
 
-Visit: `http://localhost:4321`
+| I want to | Then |
+| --- | --- |
+| add a project | One folder with one file: [docs/adding-a-project.md](docs/adding-a-project.md) |
+| add a video | Drop it into the project's `footage` folder and run `pnpm footage`: [docs/adding-footage.md](docs/adding-footage.md) |
+| say that a part is printed | Add its name to `model.real` in the project's `project.yaml`, then `pnpm stills <project>` |
+| change a text of the site | `src/i18n/en.ts` and `src/i18n/es.ts`. A text that is missing in one of them stops the build |
 
-### Build
+## Where things are
 
-```bash
-pnpm build
-```
+| Folder | What is in it |
+| --- | --- |
+| `src/content/projects/` | One folder for each project: its text, model, pictures and clips |
+| `src/showcases/` | The live pieces. Each has `Piece.astro` (what is there without a script) and `live.ts` (what makes it move) |
+| `src/lib/stage/` | The 3D engine: WebGL2, no library, 17 kB. It draws lines or colours, prints a robot from the bed up and takes it apart |
+| `src/lib/robots/` | The mechanics: P.O.T.R.O.'s linkage, E.S.T.E.L.'s equations and its two controllers |
+| `src/lib/minds/`, `src/lib/mapper/` | Our Rust code as WebAssembly: the owl's mind and eyes, and the lidar mapping. Sources in `tools/` |
+| `src/components/`, `src/pages/`, `src/styles/` | The parts of the pages, the pages, the colours and the motion |
+| `tools/` | What makes the models, the pictures, the fonts and the WebAssembly. The site is built without them |
+| `scripts/` | `footage`, `licences` and `verify` |
 
-### Preview Production Build
+## How it stays fast
 
-```bash
-pnpm preview
-```
+A page loads less than 3 kB of script. A live piece fetches its own code when somebody comes near it, runs only while it is on the
+screen and sleeps when nothing changes. Models are unpacked in a worker. Most of the motion is CSS that follows the scroll. The
+limits are in `scripts/verify.ts` and are measured on the built site.
 
-## Available Scripts
+Without JavaScript, without a graphics card, or when somebody asks for less motion, the drawings are still there and every word can
+be read.
 
-| Command        | Description                               |
-| :------------- | :---------------------------------------- |
-| `pnpm dev`     | Start Astro dev server                    |
-| `pnpm build`   | Build static production output in `dist/` |
-| `pnpm preview` | Serve the production build locally        |
-| `pnpm astro`   | Run Astro CLI commands                    |
+## Licence
 
-## Styling and Theming Notes
-
-- Tailwind v4 is loaded through `@import 'tailwindcss';` in `src/styles/global.css`.
-- Design tokens are defined via CSS variables in `:root` and `.dark`.
-- The theme toggle stores user preference in `localStorage` under `olivaw-theme`.
-- A blocking inline script in `src/layouts/Layout.astro` applies theme before paint to avoid FOUC/FOWT.
-
-## Animations
-
-- Elements annotated with `data-animate` and `data-animate-stagger` reveal on scroll.
-- Logic lives in `src/scripts/animations.ts`.
-- Each animated element is observed once and unobserved after becoming visible.
-
-## SEO and Metadata
-
-- `src/layouts/Layout.astro` sets canonical URL, Open Graph, and Twitter metadata.
-- Sitemap is generated through `@astrojs/sitemap` during build.
+The code is under [Apache 2.0](LICENSE). The robots, their drawings and models belong to their own repositories and have their
+licences; the ones the site shows are listed on each project's page. The Olivaw name and logo are for giving credit, not for the
+brand of your own product. The typefaces Saira and Source Sans 3 are under the SIL Open Font License 1.1.

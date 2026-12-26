@@ -1,0 +1,11 @@
+---
+/** A live piece by its name, with the text the page gives it. */
+import type { Speech } from '../i18n';
+import type { Project } from '../lib/projects';
+import { showcases, type ShowcaseName } from '../showcases';
+
+interface Props { name: ShowcaseName; speech: Speech; project: Project }
+const { name, speech, project } = Astro.props;
+const { piece: Piece } = showcases[name];
+---
+<Piece {speech} {project}><slot /></Piece>

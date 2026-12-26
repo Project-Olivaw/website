@@ -1,0 +1,45 @@
+name: M.A.N.I.T.A.S.
+long:
+  en: Modular Arm, Nimble Interchangeable Tools, Automatic Swap. In Spanish, a "manitas" is good with their hands. A working title.
+  es: "Modular Arm, Nimble Interchangeable Tools, Automatic Swap: herramientas pequeñas que el brazo cambia solo. Nombre provisional."
+group: arms
+order: 11
+line:
+  en: A toolbox for a robot arm that changes its tools by itself.
+  es: Una caja de herramientas para un brazo robot que las cambia solo.
+about:
+  en: Two printed stubs replace the gripper of an SO-100 arm, and seven light tools click onto them. Only the rack can open the latch, so a tool cannot fall on the way. No motor and no magnet is added.
+  es: Dos espigas impresas reemplazan la pinza de un brazo SO-100, y siete herramientas livianas encajan en ellas. Solo el soporte puede abrir el seguro, así que la herramienta no se cae por el camino. No lleva motores ni imanes extra.
+today:
+  en: In progress. It works in the simulator. Nothing is printed yet, a hand test of one coupling comes first.
+  es: En progreso. Funciona en el simulador. Aún no hay nada impreso; primero va una prueba a mano de un solo acople.
+checked: 2026-12-26
+stages: { designed: yes, simulated: yes, printed: no, built: no, moves: no }
+repository: so100-tools
+licence: CERN-OHL-P-2.0
+credit: Based on M.A.N.I.T.A.S. by Juan Manuel Young Hoyos, Project Olivaw
+model:
+  real: []
+  az: 256
+  el: 16
+story:
+  - title: { en: The rack is the key, es: El soporte es la llave }
+    text:
+      en: The arm lowers the tool into a slot, and the plate of the rack pushes both latches in. The arm backs out and leaves the tool there. The next one clicks on by itself.
+      es: El brazo baja la herramienta a una ranura, y la placa del soporte empuja los dos seguros. El brazo se retira y la deja ahí. La siguiente encaja sola.
+    show: { apart: true }
+    look: wide
+  - title: { en: The first click, es: El primer clic }
+    text:
+      en: A simulator cannot tell how a latch feels, or how often a printed one bends before it breaks. One coupling in the hand will.
+      es: Un simulador no dice cómo se siente un seguro ni cuántas veces se dobla antes de romperse. Un acople en la mano, sí.
+    show:
+      footage: hand-test
+      wanted: { en: "One stub, one tool half and one slot of the rack, clicked on and off by hand.", es: "Una espiga, media herramienta y una ranura del soporte, puestas y quitadas a mano." }
+numbers:
+  - { value: "7", what: { en: tools, es: herramientas }, from: counted }
+  - { value: 88 / 90, what: { en: changes worked with realistic errors of the arm, es: cambios salieron bien con errores realistas del brazo }, from: simulated }
+  - { value: 49 g, what: { en: on the wrist instead of 58 g, es: en la muñeca en vez de 58 g }, from: calculated }
+credits:
+  en: The arm is the SO-ARM100 by TheRobotStudio (Apache-2.0). The idea that a robot should have a toolbox comes from SwapBot, by the Personal Robotics Lab.
+  es: El brazo es el SO-ARM100 de TheRobotStudio (Apache-2.0). La idea de que un robot tenga su caja de herramientas viene de SwapBot, del Personal Robotics Lab.

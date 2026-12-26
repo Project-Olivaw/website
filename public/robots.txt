@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://polivaw.grisu.co/sitemap-index.xml

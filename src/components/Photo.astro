@@ -1,0 +1,28 @@
+---
+/** A picture from a project folder, in the sizes and the format browsers want. */
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+import type { Words } from '../content.config';
+import type { Speech } from '../i18n';
+
+interface Props {
+  picture: { file: ImageMetadata; alt: Words; note?: Words | undefined };
+  speech: Speech;
+  sizes: string;
+  class?: string;
+  /** the name of a transition between pages, or `flies` for a picture that gets it when its link is pressed */
+  name?: string;
+}
+const { picture, speech, sizes, class: css, name } = Astro.props;
+---
+<figure class={css} style={name && name !== 'flies' && `view-transition-name:${name}`} data-flies={name === 'flies' || undefined}>
+  <div class="print">
+    <Picture src={picture.file} alt={speech.say(picture.alt)} formats={['avif', 'webp']} widths={[480, 900, 1400, picture.file.width].filter((w) => w <= picture.file.width)} {sizes} quality={64} loading="lazy" decoding="async" />
+  </div>
+  {picture.note && <figcaption class="note">{speech.say(picture.note)}</figcaption>}
+</figure>
+<style>
+  .print { background: var(--field); }
+  figcaption { margin-top: 0.6rem; }
+  figure :global(img) { width: 100%; }
+</style>

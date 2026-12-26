@@ -1,0 +1,22 @@
+# The car's own mapping code for the browser: olivaw-slam, compiled to WebAssembly.
+# ./build.sh writes src/lib/mapper/mapper.wasm. The site does not need Rust: the result is committed.
+[package]
+name = "mapper"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+nalgebra = "0.34"
+olivaw-slam = { git = "https://github.com/Project-Olivaw/olivaw-slam", rev = "8b647b491c3bb701065335bd96d85d25b18c4462" }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

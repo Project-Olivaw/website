@@ -1,0 +1,77 @@
+---
+/** The first screen and what follows it: one robot, one canvas, four moments. The text scrolls over a picture that stays. */
+import Still from '../../components/Still.astro';
+import type { Speech } from '../../i18n';
+import { modelOf, type Project } from '../../lib/projects';
+
+interface Props { speech: Speech; project: Project }
+const { speech: { t, to }, project } = Astro.props;
+const { model } = project.data;
+/** For people who ask for less motion, and without a script: the film as three pictures. */
+const stills = ['whole', 'apart', 'now'] as const;
+const set = { slug: project.id, model: modelOf(project), real: model!.real };
+---
+<div class="film" data-piece="film" data-set={JSON.stringify(set)}>
+  <div class="stage">
+    <Still {project} look="now" alt={t.project.still(project.data.name)} sizes="(min-width: 60rem) 92svh, 100vw" class="still" first />
+    <canvas data-at="canvas" tabindex="0" role="img" aria-label={t.home.turn}></canvas>
+  </div>
+  <div class="text frame">
+    <div class="hero">
+      <h1 class="arrive">{t.home.head.map((line) => <span>{line} </span>)}</h1>
+      <div class="sub">
+        <p class="arrive" style="--i:2">{t.home.sub}</p>
+        <a class="action arrive" style="--i:3" href={to('projects')}>{t.home.action}</a>
+      </div>
+    </div>
+    <div class="steps" aria-label={t.home.filmTitle} role="group">
+      {t.home.film.map(([title, text], i) => (
+        <div class="step">
+          <div><h2>{title}</h2><p>{text}</p></div>
+          <div class="instead"><Still {project} look={stills[i]} alt="" sizes="(min-width: 60rem) 30vw, 90vw" /></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+<style>
+  .film { display: grid; margin-top: -4.6rem; }
+  .film > * { grid-area: 1 / 1; min-width: 0; }
+  .stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+  canvas:active { cursor: grabbing; }
+  /* The same place and size as the robot on the canvas: see `place` in live.ts. */
+  .stage :global(.still) { position: absolute; left: 65%; top: 54%; width: 100svh; max-width: none; height: auto; translate: -50% -50%; transition: opacity 260ms 140ms; }
+  [data-live='yes'] .stage :global(.still) { opacity: 0; }
+  .text { position: relative; pointer-events: none; }
+  .text a, .text h1, .text h2, .text p { pointer-events: auto; }
+  .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding-block: clamp(6.2rem, 12svh, 9rem) clamp(2rem, 6svh, 4.5rem); }
+  h1 span { display: block; }
+  .sub { display: grid; gap: 1.5rem; justify-items: start; max-width: 25rem; }
+  .step { min-height: 145svh; display: flex; align-items: center; }
+  .step > div { display: grid; gap: 1rem; max-width: min(36%, 34rem); }
+  .step > .instead { display: none; }
+  .step p { max-width: 21rem; }
+  .step:last-child { min-height: 120svh; }
+  /* Without the moving picture the words would run over the drawing: they get their own paper. */
+  .film:not([data-live='yes']) .step > div { background: var(--ground); }
+  @media (max-width: 60rem) {
+    .film { margin-top: -7rem; }
+    .stage :global(.still) { left: 50%; top: 57%; width: clamp(87.4vw, 62.1svh, 118vw); }
+    .hero { padding-top: 9.4rem; }
+    @media (min-aspect-ratio: 62/100) { .stage :global(.still) { top: 51.5%; } }
+    .step { align-items: start; padding-top: 14svh; }
+    /* The words wait above the robot; live.ts lets them appear only there, never on top of it. */
+    .step > div { max-width: none; padding: 0; position: sticky; top: 9svh; }
+    /* The last ones leave together with the picture. */
+    .step:last-child { min-height: 150svh; padding-bottom: 76svh; }
+  }
+  @media (prefers-reduced-motion: reduce), (scripting: none) {
+    .stage { height: 100svh; position: relative; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 2rem; }
+    .step, .step:last-child { display: grid; align-content: space-between; min-height: 0; padding-block: 3rem; }
+    .step > div { max-width: none; position: static; }
+    .step h2 { font-size: clamp(1.6rem, 2.5vw, 2.4rem); }
+    .step > .instead { display: block; }
+  }
+</style>

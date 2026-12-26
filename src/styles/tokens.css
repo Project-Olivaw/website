@@ -1,0 +1,72 @@
+/* The brand's values (Project Olivaw brand 1.0): white first, one orange accent, very little of the other three. */
+:root {
+  --orange: #f95b16;
+  --ice: #78c4e0;
+  --red: #de2329;
+  --yellow: #fdc507;
+
+  --display: 'Saira Expanded', 'Saira Stand-in', sans-serif;
+  --body: 'Source Sans 3', 'Source Stand-in', system-ui, sans-serif;
+
+  --edge: clamp(1.25rem, 3.6vw, 3.75rem);
+  --gap: clamp(6.5rem, 13vw, 12.5rem);
+  --huge: clamp(2.45rem, 7.4vw, 7.5rem);
+  --large: clamp(1.95rem, 4.7vw, 4.75rem);
+  --medium: clamp(1.2rem, 1.75vw, 1.65rem);
+  --text: clamp(1.0625rem, 0.4vw + 0.95rem, 1.25rem);
+  --small: 0.975rem;
+
+  --quick: 160ms;
+  --calm: 520ms;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* A little over the mark and back, like a servo that arrives. */
+  --servo: linear(0, 0.22 9%, 0.78 26%, 1.02 38%, 1.06 45%, 1.02 57%, 0.995 70%, 1);
+}
+
+/* Light. `sheet` and `line` are the paper and the ink of the drawings; the canvases read them. */
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --in-light: block;
+  --in-dark: none;
+  --night: 0;
+  --ground: #ffffff;
+  --field: #f1eee8;
+  --ink: #1f1d1a;
+  --soft: #6a655d;
+  --sheet: #ffffff;
+  --line: #1f1d1a;
+  --accent: #c84005;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --in-light: none;
+    --in-dark: block;
+    --night: 1;
+    --ground: #0b0a09;
+    --field: #191715;
+    --ink: #f3efe8;
+    --soft: #aaa49a;
+    --sheet: #1e1d1b;
+    --line: #ece7df;
+    --accent: #f95b16;
+  }
+}
+
+/* Dark by choice, and the black parts of a light page. */
+:root[data-theme='dark'],
+.black {
+  color-scheme: dark;
+  --in-light: none;
+  --in-dark: block;
+  --night: 1;
+  --ground: #0b0a09;
+  --field: #191715;
+  --ink: #f3efe8;
+  --soft: #aaa49a;
+  --sheet: #1e1d1b;
+  --line: #ece7df;
+  --accent: #f95b16;
+}

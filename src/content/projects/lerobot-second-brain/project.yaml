@@ -1,0 +1,12 @@
+name: LeRobot Second Brain
+group: tools
+order: 30
+line:
+  en: Everything we learned with the two arms, mistakes included.
+  es: Todo lo que aprendimos con los dos brazos, errores incluidos.
+today:
+  en: In use since May 2026.
+  es: En uso desde mayo de 2026.
+checked: 2026-12-25
+repository: LeRobot-Second-Brain
+licence: Apache-2.0

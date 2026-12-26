@@ -1,0 +1,28 @@
+name: Olivaw Drone
+group: flying
+order: 7
+line:
+  en: A flight controller written from scratch, with a drone to test it.
+  es: Un controlador de vuelo escrito desde cero, con un dron para probarlo.
+about:
+  en: The filter, the mixer and the control loops are derived on paper and tried in a simulator. A printed rig lets the drone tilt on one axis before it is allowed to fly.
+  es: El filtro, el mezclador y los lazos de control se deducen en papel y se prueban en un simulador. Un soporte impreso deja que el dron se incline en un eje antes de permitirle volar.
+today:
+  en: Designed and simulated. It has not flown.
+  es: Diseñado y simulado. No ha volado.
+checked: 2026-12-25
+stages: { designed: yes, simulated: yes, printed: no, built: no, moves: no }
+repository: olivaw-drone
+licence: CERN-OHL-P-2.0
+credit: Based on Olivaw Drone by Juan Manuel Young Hoyos, Project Olivaw
+model: { az: 34, el: 24 }
+story:
+  - title: { en: The board is the frame, es: La placa es el chasis }
+    text:
+      en: Four motors hang on the arms of one circuit board. The red guard is ours, and so is the rig that holds it for the first tests.
+      es: Cuatro motores cuelgan de los brazos de una sola placa. El protector rojo es nuestro, igual que el soporte que lo sujeta en las primeras pruebas.
+    show: { apart: true }
+    look: wide
+credits:
+  en: The electronics follow Espressif's open ESP-Drone design.
+  es: La electrónica sigue el diseño abierto ESP-Drone de Espressif.

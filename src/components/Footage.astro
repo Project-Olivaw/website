@@ -1,0 +1,55 @@
+---
+/** A clip from a project folder, or the promise of one. Plays without sound while it is on the screen. */
+import { getImage, Image } from 'astro:assets';
+import type { Words } from '../content.config';
+import type { Speech } from '../i18n';
+import { clipOf, modelOf, videoOf, type Project } from '../lib/projects';
+import Still from './Still.astro';
+
+interface Props {
+  project: Project;
+  name: string;
+  wanted?: Words | undefined;
+  speech: Speech;
+  sizes?: string;
+}
+const { project, name, wanted, speech, sizes = '(min-width: 60rem) 60vw, 100vw' } = Astro.props;
+const { t, say } = speech;
+const clip = await clipOf(project, name);
+if (!clip && !wanted) throw new Error(`${project.id}: there is no clip "${name}" in its footage folder and no "wanted" text for the empty place.`);
+const poster = clip && (await getImage({ src: clip.data.poster, format: 'avif', quality: 60, width: Math.min(1280, clip.data.poster.width) }));
+---
+{
+  clip ? (
+    <figure class="clip" data-clip>
+      <div class="print">
+        <video poster={poster!.src} width={clip.data.width} height={clip.data.height} muted loop playsinline preload="none" aria-label={say(clip.data.alt)} controls>
+          {clip.data.files.map(({ file, type, height }) => <source src={videoOf(clip, file)} type={type} media={height > 720 ? '(min-width: 60rem)' : undefined} />)}
+        </video>
+      </div>
+      <figcaption class="note">
+        <span>{say(clip.data.title)}. {t.footage[clip.data.kind]}, {clip.data.filmed.toLocaleDateString(speech.lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.{clip.data.credits && ` ${say(clip.data.credits)}`}</span>
+        <button class="switch" type="button" data-play={t.footage.play} data-pause={t.footage.pause} hidden>{t.footage.pause}</button>
+      </figcaption>
+    </figure>
+  ) : (
+    <figure class="wanted black">
+      {modelOf(project) ? <Still {project} alt="" {sizes} class="ghost" /> : project.data.cover && <Image src={project.data.cover.file} alt="" widths={[480, 960]} {sizes} format="avif" quality={50} loading="lazy" class="behind" />}
+      <figcaption>
+        <strong>{t.footage.wanted}</strong>
+        <span>{say(wanted!)}</span>
+      </figcaption>
+    </figure>
+  )
+}
+<style>
+  .print { background: var(--field); }
+  video { width: 100%; background: #000; }
+  .clip figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-top: 0.75rem; }
+  .wanted { position: relative; aspect-ratio: 16 / 9; overflow: hidden; display: grid; align-items: end; background: var(--field); }
+  .wanted :global(.ghost) { position: absolute; right: -4%; top: -14%; height: 128%; width: auto; max-width: none; opacity: 0.5; }
+  .wanted :global(.behind) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.28; }
+  .wanted figcaption { position: relative; display: grid; gap: 0.3rem; padding: clamp(1.1rem, 2.4vw, 2.2rem); max-width: 24rem; }
+  .wanted strong { font: 800 var(--medium) / 1.1 var(--display); letter-spacing: -0.01em; }
+  @media (max-width: 40rem) { .wanted { aspect-ratio: 4 / 5; } .wanted :global(.ghost) { right: -18%; top: -4%; height: 84%; } }
+</style>

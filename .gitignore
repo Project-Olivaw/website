@@ -22,3 +22,11 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+tools/minds/target/
+
+# Videos as they come from the camera: they say where they were filmed. `pnpm footage` makes clean copies of them.
+src/content/projects/*/footage/*.*
+tools/mapper/target/
+
+# Python leaves these behind, with paths of this computer in them
+__pycache__/

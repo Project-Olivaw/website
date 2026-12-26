@@ -1,0 +1,99 @@
+/* Things appear the way they are made: from the bed up. Everything here is decoration: without support, or for people
+   who ask for less motion, the page is simply complete. */
+@property --made {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+/* Only on a screen: a page on paper shows every word at once. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 420ms;
+    animation-timing-function: var(--out);
+  }
+  /* A robot that flies keeps its shape, and the picture of the last page is gone early: no two robots on top of each other. */
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    height: 100%;
+    object-fit: contain;
+  }
+  ::view-transition-old(*) {
+    animation-duration: 180ms;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 240ms;
+  }
+
+  [data-swap]::view-transition-old(root) {
+    animation: none;
+  }
+  [data-swap]::view-transition-new(root) {
+    animation: layers 700ms cubic-bezier(0.45, 0, 0.3, 1) both;
+    mix-blend-mode: normal;
+  }
+
+  /* On the first screen: once, when the page opens. */
+  .arrive {
+    animation: rise 800ms var(--out) both;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Further down: as far as the visitor has scrolled. */
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry calc(0% + var(--i, 0) * 12%) entry calc(70% + var(--i, 0) * 12%);
+    }
+    .print {
+      animation: print linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .print > * {
+      clip-path: inset(calc((1 - var(--made)) * 100%) 0 0 0);
+    }
+    .print::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      top: calc((1 - var(--made)) * 100%);
+      height: 3px;
+      background: var(--orange);
+      opacity: calc(min(1, (1 - var(--made)) * 30));
+      pointer-events: none;
+    }
+  }
+}
+.print {
+  position: relative;
+  overflow: clip;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+}
+@keyframes layers {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes print {
+  from {
+    --made: 0;
+  }
+  to {
+    --made: 1;
+  }
+}

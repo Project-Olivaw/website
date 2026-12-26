@@ -1,0 +1,37 @@
+name: Olivaw car
+group: robots
+order: 6
+line:
+  en: A small car, a phone and a map that draws itself.
+  es: Un carro pequeño, un teléfono y un mapa que se dibuja solo.
+about:
+  en: The car streams over Bluetooth and Wi-Fi, a hub turns its lidar into a map, and a dashboard shows it. It was our first robot with its own firmware, phone app, server and screen.
+  es: El carro transmite por Bluetooth y Wi-Fi, un servidor convierte su lidar en un mapa y un tablero lo muestra. Fue nuestro primer robot con firmware, app, servidor y pantalla propios.
+today:
+  en: The car was put together in September 2026. The lidar and the mapping are proven with a real sensor. The new firmware still has to meet the car.
+  es: El carro se armó en septiembre de 2026. El lidar y el mapa están probados con un sensor real. El firmware nuevo todavía tiene que conocer al carro.
+checked: 2026-12-25
+stages: { designed: yes, simulated: yes, printed: none, built: yes, moves: no }
+cover:
+  file: ./map.png
+  alt: { en: "The map of an invented flat, drawn by the car's mapping code: walls, table legs and the path of the car.", es: "El mapa de un apartamento inventado, dibujado por el código del carro: paredes, patas de una mesa y el recorrido del carro." }
+  top: false
+repository: olivaw-fw
+licence: MIT
+story:
+  - title: { en: Draw a map, es: Dibuja un mapa }
+    text:
+      en: You drive, the lidar turns, and the car's own mapping code finds the walls. The flat is invented. The code is the one from the repository.
+      es: Tú conduces, el lidar gira y el propio código del carro encuentra las paredes. El apartamento es inventado. El código es el del repositorio.
+    show: { showcase: map }
+    look: wide
+  - title: { en: The first drive, es: El primer recorrido }
+    text:
+      en: Phone in hand, car on the floor, map on the screen.
+      es: Teléfono en mano, carro en el suelo, mapa en la pantalla.
+    show:
+      footage: first-drive
+      wanted: { en: "The car drives round a room while the map appears.", es: "El carro recorre un cuarto mientras aparece el mapa." }
+numbers:
+  - { value: 30 ms, what: { en: to place one scan on the map, es: para ubicar un barrido en el mapa }, from: measured }
+  - { value: 500 ms, what: { en: without the phone and it stops, es: sin el teléfono y se detiene }, from: calculated }

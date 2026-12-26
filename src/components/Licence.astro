@@ -1,0 +1,38 @@
+---
+/** What a visitor may do with a project, in plain words, and the line that gives the credit. */
+import type { Speech } from '../i18n';
+import { LICENCES, type Licence } from '../lib/licences';
+import type { Project } from '../lib/projects';
+
+interface Props { project: Project; speech: Speech }
+const { project: { data }, speech: { t, say } } = Astro.props;
+const licence: Licence | undefined = data.licence && LICENCES[data.licence];
+const repository = data.repository && `https://github.com/Project-Olivaw/${data.repository}`;
+---
+<div class="licence">
+  {repository && (
+    <Fragment>
+      <p class="may">{licence ? say(licence) : `${t.project.noLicence}.`}</p>
+      {licence?.link && <p>{t.project.licence}: <a href={licence.link}>{licence.name}</a>.</p>}
+      {data.credit && (
+        <figure>
+          <figcaption>{t.project.creditLine}</figcaption>
+          <blockquote data-copied>{data.credit}<br />{repository}</blockquote>
+          <button class="switch" type="button" data-copy data-done={t.project.copied} hidden>{t.project.copy}</button>
+        </figure>
+      )}
+      <a class="action" href={repository}>{t.project.github}</a>
+    </Fragment>
+  )}
+  {!repository && <p>{t.project.noRepository}.</p>}
+  {data.credits && <p class="note"><strong>{t.project.credits}.</strong> {say(data.credits)}</p>}
+</div>
+<style>
+  .licence { display: grid; gap: 1.25rem; justify-items: start; }
+  .may { font-size: var(--medium); line-height: 1.35; font-weight: 600; }
+  figure { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem 1.5rem; align-items: center; background: var(--field); padding: clamp(1rem, 1.6vw, 1.6rem); max-width: 44rem; width: 100%; }
+  figcaption { grid-column: 1 / -1; font-size: var(--small); color: var(--soft); }
+  blockquote { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+  .switch { background: var(--ground); }
+  @media (max-width: 40rem) { figure { grid-template-columns: 1fr; justify-items: start; } }
+</style>

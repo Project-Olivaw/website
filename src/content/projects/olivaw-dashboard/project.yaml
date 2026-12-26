@@ -1,0 +1,12 @@
+name: olivaw-dashboard
+group: tools
+order: 24
+line:
+  en: Shows the map, the battery and the link in a browser.
+  es: Muestra el mapa, la batería y la conexión en el navegador.
+today:
+  en: Runs with a simulated car.
+  es: Funciona con un carro simulado.
+checked: 2026-12-25
+repository: olivaw-dashboard
+licence: MIT

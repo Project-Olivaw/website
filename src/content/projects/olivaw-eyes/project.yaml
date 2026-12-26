@@ -1,0 +1,12 @@
+name: olivaw-eyes
+group: tools
+order: 26
+line:
+  en: Twenty expressions for small displays.
+  es: Veinte expresiones para pantallas pequeñas.
+today:
+  en: Runs on this website. Not seen on a real display yet.
+  es: Funciona en este sitio. Aún no se ha visto en una pantalla real.
+checked: 2026-12-25
+repository: olivaw-eyes
+licence: MIT

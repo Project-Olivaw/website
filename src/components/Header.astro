@@ -1,0 +1,38 @@
+---
+import type { Speech } from '../i18n';
+interface Props {
+  speech: Speech;
+  /** the same page in the other language */
+  other: string;
+  here?: string | undefined;
+}
+const { speech: { t, to, lang }, other, here } = Astro.props;
+const links = [['projects', t.nav.projects], ['showcases', t.nav.showcases], ['workshop', t.nav.workshop]] as const;
+---
+<header class="frame">
+  <a class="name" href={to()} aria-current={here === '' ? 'page' : undefined}>Olivaw</a>
+  <nav aria-label={t.nav.menu}>
+    {links.map(([path, text]) => <a href={to(path)} aria-current={here?.startsWith(path) ? 'page' : undefined}>{text}</a>)}
+  </nav>
+  <div class="settings">
+    <a href={other} hreflang={lang === 'en' ? 'es' : 'en'} lang={lang === 'en' ? 'es' : 'en'}>{t.nav.other}</a>
+    <button type="button" id="theme" aria-label={t.nav.theme} title={t.nav.theme} hidden>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" /><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="var(--ground)" /></svg>
+    </button>
+  </div>
+</header>
+<style>
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem clamp(1rem, 2.4vw, 2.25rem); padding-block: 1.1rem 0.6rem; position: relative; z-index: 5; font-weight: 600; }
+  a { text-decoration: none; padding-block: 0.5rem; }
+  .name { font: 800 1.35rem/1 var(--display); letter-spacing: -0.01em; text-transform: uppercase; margin-right: auto; }
+  nav { display: flex; gap: clamp(1rem, 2.4vw, 2.25rem); }
+  nav a, .settings a { position: relative; }
+  nav a::after, .settings a::after { content: ''; position: absolute; inset: auto 0 0.2rem; height: 3px; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform 320ms var(--out); }
+  nav a:hover::after, .settings a:hover::after, nav a[aria-current]::after { transform: none; }
+  .settings { display: flex; align-items: center; gap: clamp(0.75rem, 1.6vw, 1.5rem); }
+  button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -0.6rem; padding: 0; border: 0; background: none; cursor: pointer; }
+  svg { transition: transform 600ms var(--servo); }
+  button:hover svg { transform: rotate(40deg); }
+  :global([data-theme='dark']) svg { rotate: 180deg; }
+  @media (max-width: 40rem) { nav { order: 3; width: 100%; } }
+</style>

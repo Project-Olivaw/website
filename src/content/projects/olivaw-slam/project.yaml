@@ -1,0 +1,12 @@
+name: olivaw-slam
+group: tools
+order: 22
+line:
+  en: Turns lidar scans into a map and a position.
+  es: Convierte barridos de lidar en un mapa y una posición.
+today:
+  en: Verified with recordings of a real lidar.
+  es: Verificado con grabaciones de un lidar real.
+checked: 2026-12-25
+repository: olivaw-slam
+licence: MIT

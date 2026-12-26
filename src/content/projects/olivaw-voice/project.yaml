@@ -1,0 +1,12 @@
+name: olivaw-voice
+group: tools
+order: 27
+line:
+  en: A droid voice from a buzzer or a speaker.
+  es: Una voz de droide con un zumbador o un parlante.
+today:
+  en: Rendered as sound files. Not heard on a robot yet.
+  es: Convertida en archivos de sonido. Aún no suena en un robot.
+checked: 2026-12-25
+repository: olivaw-voice
+licence: MIT

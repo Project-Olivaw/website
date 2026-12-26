@@ -1,0 +1,22 @@
+title: { en: "A walking robot's leg joint", es: "La articulación de una pata" }
+alt: { en: "Two hands press a brass insert into an orange printed bar with a hot iron, add a ring, a washer and a screw, and turn the finished joint.", es: "Dos manos meten un inserto de latón en una barra naranja impresa con un cautín, ponen un aro, una arandela y un tornillo, y giran la articulación terminada." }
+kind: real
+filmed: '2026-12-25'
+seconds: 18.2
+width: 1600
+height: 900
+sound: false
+poster: ./poster.jpg
+files:
+  - file: 1080.av1.mp4
+    type: video/mp4; codecs="av01.0.08M.08"
+    height: 1080
+  - file: 1080.mp4
+    type: video/mp4; codecs="avc1.640028"
+    height: 1080
+  - file: 720.av1.mp4
+    type: video/mp4; codecs="av01.0.08M.08"
+    height: 720
+  - file: 720.mp4
+    type: video/mp4; codecs="avc1.640028"
+    height: 720

@@ -1,0 +1,115 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import Chapter from '../../../components/Chapter.astro';
+import Licence from '../../../components/Licence.astro';
+import Photo from '../../../components/Photo.astro';
+import Stages from '../../../components/Stages.astro';
+import Still from '../../../components/Still.astro';
+import { languageOf, languagePaths, speak } from '../../../i18n';
+import Page from '../../../layouts/Page.astro';
+import { allProjects, hasPage, modelOf, type Project } from '../../../lib/projects';
+import Turn from '../../../showcases/turn/Piece.astro';
+
+export const getStaticPaths = (async () => {
+  const projects = (await allProjects()).filter(hasPage);
+  return languagePaths().flatMap(({ params: { lang } }) => projects.map((project, i) => ({ params: { lang, slug: project.id }, props: { project, next: projects[(i + 1) % projects.length]! } })));
+}) satisfies GetStaticPaths;
+
+interface Props { project: Project; next: Project }
+const { project, next } = Astro.props;
+const speech = speak(languageOf(Astro.params.lang));
+const { t, to, say } = speech;
+const { data } = project;
+const date = data.checked.toLocaleDateString(speech.lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Page {speech} title={data.name} description={`${say(data.line)} ${say(data.today)}`} path={`projects/${project.id}`} share={modelOf(project) || data.cover ? `/share/${project.id}.jpg` : undefined}>
+  <section class:list={['top frame', { flat: !modelOf(project) }]}>
+    <div class="who">
+      <h1 class="arrive">{data.name}</h1>
+      {data.long && <p class="arrive soft" style="--i:1">{say(data.long)}</p>}
+      <p class="arrive lead" style="--i:2">{say(data.about ?? data.line)}</p>
+    </div>
+    <div class="picture">
+      {modelOf(project) ? <Turn {speech} {project} /> : data.cover?.top && <Photo picture={data.cover} {speech} sizes="(min-width: 60rem) 55vw, 100vw" name={`robot-${project.id}`} />}
+    </div>
+  </section>
+
+  <section class="frame today">
+    <h2>{t.project.today}</h2>
+    <div>
+      <p>{say(data.today)}</p>
+      {data.stages && <Stages stages={data.stages} {speech} />}
+      <p class="note">{t.project.checked} {date}.</p>
+    </div>
+  </section>
+
+  {data.story.map((chapter, i) => <Chapter {project} {chapter} {speech} turned={i % 2 === 1} />)}
+
+  {data.numbers.length > 0 && (
+    <section class="part frame">
+      <h2 class="rise">{t.project.numbers}</h2>
+      <dl class="numbers">
+        {data.numbers.map(({ value, what, from }, i) => (
+          <div class="rise" style={`--i:${i % 3}`}><dt>{say(what)} <span class="soft">({t.from[from]})</span></dt><dd>{value}</dd></div>
+        ))}
+      </dl>
+    </section>
+  )}
+
+  <section class="part frame code">
+    <h2 class="rise">{t.project.code}</h2>
+    <Licence {project} {speech} />
+  </section>
+
+  <a class="next" href={to(`projects/${next.id}`)} data-robot={next.id}>
+    <span class="frame">
+      <span class="soft">{t.project.next}</span>
+      <strong>{next.data.name}</strong>
+      <span>{say(next.data.line)}</span>
+      {!modelOf(next) && next.data.cover && <Image src={next.data.cover.file} alt="" widths={[480, 960]} sizes="(min-width: 60rem) 34rem, 80vw" format="avif" quality={60} loading="lazy" class="cover" />}
+      {modelOf(next) && (
+        <span class="beside" data-flies>
+          <Still project={next} look="now" alt="" sizes="(min-width: 60rem) 34rem, 80vw" />
+          <span class="colours"><Still project={next} look="whole" alt="" sizes="(min-width: 60rem) 34rem, 80vw" /></span>
+        </span>
+      )}
+    </span>
+  </a>
+</Page>
+<style>
+  .top { display: grid; gap: 1.5rem; padding-top: clamp(1.5rem, 3vw, 3rem); }
+  .who { display: grid; gap: 1rem; align-content: start; position: relative; z-index: 1; pointer-events: none; }
+  .who > * { pointer-events: auto; }
+  h1 { font-size: clamp(2.4rem, 6.9vw, 7rem); }
+  .lead { font-size: var(--medium); line-height: 1.4; }
+  .today { display: grid; gap: 1.25rem; padding-block: clamp(2rem, 4vw, 4rem); }
+  .today > div { display: grid; gap: 1.5rem; }
+  .today p:first-child { font-size: var(--medium); line-height: 1.35; font-weight: 600; }
+  dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: clamp(1.75rem, 3vw, 3rem) clamp(1rem, 3vw, 3rem); margin-top: clamp(1.5rem, 3vw, 3rem); }
+  dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.3rem; }
+  dd { font: 800 clamp(1.7rem, 3vw, 2.9rem) / 1 var(--display); letter-spacing: -0.02em; white-space: nowrap; }
+  .code { display: grid; gap: 1.25rem; }
+  .next { display: block; text-decoration: none; overflow: clip; margin-top: calc(var(--gap) / 2); background: var(--field); }
+  .next > span { position: relative; display: grid; gap: 0.6rem; padding-block: calc(var(--gap) * 0.4); min-height: 29rem; align-content: end; }
+  .next strong { font: 800 var(--large) / 1 var(--display); letter-spacing: -0.022em; }
+  .next .frame > span:nth-child(3) { max-width: 24rem; }
+  .beside { position: absolute; right: var(--edge); top: 50%; translate: 0 -50%; width: min(27rem, 40vw); --made: 0; transition: --made 900ms cubic-bezier(0.45, 0, 0.3, 1); }
+  .next :global(.cover) { position: absolute; right: 0; top: 0; width: min(44rem, 46vw); height: 100%; object-fit: cover; }
+  .beside .colours { position: absolute; inset: 0; clip-path: inset(calc((1 - var(--made)) * 100%) 0 0 0); background: var(--field); }
+  .next:hover .beside, .next:focus-visible .beside { --made: 1; }
+  .next + :global(*) { margin-top: 0; }
+  @media (min-width: 60rem) {
+    .top:not(.flat) { grid-template-columns: 1fr; }
+    .top:not(.flat) > * { grid-area: 1 / 1; }
+    .top:not(.flat) { min-height: min(52rem, 88svh); }
+    .top:not(.flat) .who { max-width: 46%; }
+    .top:not(.flat) h1 { width: max-content; max-width: calc(100vw - 2 * var(--edge)); }
+    .flat { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(1rem, 3vw, 3rem); }
+    .today, .code { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  }
+  @media (max-width: 60rem) {
+    .next :global(.cover) { position: static; width: 100%; height: auto; max-height: 24rem; margin-top: 1rem; }
+    .beside { position: relative; right: auto; top: auto; translate: none; width: 78vw; justify-self: center; }
+  }
+</style>

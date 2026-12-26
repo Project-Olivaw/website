@@ -1,0 +1,33 @@
+---
+/** A robot as a drawing (printed parts in colour), in its colours, or apart. One picture for each theme; only one is fetched. */
+import { getImage } from 'astro:assets';
+import { still, type Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+  look?: 'now' | 'whole' | 'apart' | 'row';
+  alt: string;
+  sizes: string;
+  /** on the first screen: fetched before everything else */
+  first?: boolean;
+  class?: string;
+  /** the project's name for the transition between pages */
+  fly?: string;
+}
+const { project, look = 'now', alt, sizes, first = false, class: name, fly } = Astro.props;
+const widths = [420, 760, 1280];
+const pictures = await Promise.all(
+  (['light', 'dark'] as const).map(async (theme) => {
+    const src = still(project, `${look}-${theme}`);
+    return { theme, src, set: await getImage({ src, format: 'avif', quality: 62, widths: widths.filter((w) => w <= src.width), sizes }) };
+  }),
+);
+---
+{
+  pictures.map(({ theme, src, set }) => (
+    <Fragment>
+      {first && <link rel="preload" as="image" imagesrcset={set.srcSet.attribute} imagesizes={sizes} media={`(prefers-color-scheme: ${theme})`} fetchpriority="high" />}
+      <img class:list={[`for-${theme}`, name]} src={set.src} srcset={set.srcSet.attribute} sizes={sizes} width={src.width} height={src.height} {alt} style={fly && `view-transition-name:robot-${fly}`} loading="lazy" decoding="async" />
+    </Fragment>
+  ))
+}

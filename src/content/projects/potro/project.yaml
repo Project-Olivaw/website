@@ -1,0 +1,60 @@
+name: P.O.T.R.O.
+long:
+  en: Phase-locked Open-linkage Tetrapod Robot by Olivaw. A potro is a young horse.
+  es: "Phase-locked Open-linkage Tetrapod Robot by Olivaw: tetrápodo de eslabones abiertos y fase fija."
+group: robots
+order: 1
+line:
+  en: A four-legged walker with two small motors and no servos.
+  es: Un caminante de cuatro patas con dos motores pequeños y sin servos.
+about:
+  en: Each leg is Theo Jansen's linkage. A crank turns, and the bars turn that circle into a step. Two printed chains keep front and rear in time, so the robot walks without a single joint motor.
+  es: Cada pata es el mecanismo de Theo Jansen. Una manivela gira y las barras convierten ese círculo en un paso. Dos cadenas impresas mantienen el ritmo entre delante y detrás, así que camina sin un solo motor en las articulaciones.
+today:
+  en: The orange parts of all four legs are printed, and the test pieces for the chassis fit. The chassis itself comes next. It has not walked yet.
+  es: Las piezas naranjas de las cuatro patas están impresas y las piezas de prueba del chasis encajan. Ahora sigue el chasis. Todavía no ha caminado.
+checked: 2026-12-26
+stages: { designed: yes, simulated: yes, printed: part, built: no, moves: no }
+repository: potro
+licence: CERN-OHL-P-2.0
+credit: Based on P.O.T.R.O. by Juan Manuel Young Hoyos, Project Olivaw
+model:
+  real: [bar_*, upper_triangle_*, lower_triangle_*]
+  az: 38
+  el: 14
+story:
+  - title: { en: Turn the crank, es: Gira la manivela }
+    text:
+      en: This is the real leg, solved in your browser with the robot's own lengths. The foot goes flat along the ground, then lifts and swings back. One turn of the crank is two steps, 63 mm each.
+      es: Esta es la pata real, resuelta en tu navegador con las medidas del robot. El pie va plano por el suelo, luego se levanta y vuelve. Una vuelta de la manivela son dos pasos de 63 mm.
+    show: { showcase: leg }
+    look: wide
+  - title: { en: What is inside, es: Lo que hay dentro }
+    text:
+      en: The shell, the deck for the electronics, the chassis with both motors, the battery tray. Scroll and it comes apart. What is printed is in colour.
+      es: La carrocería, la plataforma de la electrónica, el chasis con los dos motores, la bandeja de la batería. Baja y se desarma. Lo que ya está impreso está en color.
+    show: { apart: true }
+    look: wide
+  - title: { en: The first joint turns, es: La primera articulación }
+    text:
+      en: A brass insert, a ring on a pin, a washer and a screw. It is the joint the legs repeat, put together on the bench for the first time.
+      es: Un inserto de latón, un aro sobre un pin, una arandela y un tornillo. Es la articulación que las patas repiten, armada en el banco por primera vez.
+    show: { footage: pivot-test }
+    look: black
+  - title: { en: First steps, es: Los primeros pasos }
+    text:
+      en: The day it walks, the film goes here.
+      es: El día que camine, el video irá aquí.
+    show:
+      footage: first-steps
+      wanted: { en: "The first steps on the table, from the side.", es: "Los primeros pasos sobre la mesa, de lado." }
+numbers:
+  - { value: 63 mm, what: { en: one step, es: un paso }, from: calculated }
+  - { value: 22.5 mm, what: { en: the foot lifts, es: se levanta el pie }, from: calculated }
+  - { value: "128", what: { en: printed pieces, es: piezas impresas }, from: counted }
+  - { value: 22.25 mm, what: { en: seat that fits a 627ZZ bearing, es: alojamiento que ajusta un rodamiento 627ZZ }, from: measured }
+  - { value: 902 g, what: { en: with battery, es: con batería }, from: calculated }
+  - { value: 24 h 55 min, what: { en: of printing in 24 beds, es: de impresión en 24 camas }, from: calculated }
+credits:
+  en: The leg linkage is Theo Jansen's, from his Strandbeest. Everything else is our own design.
+  es: El mecanismo de la pata es de Theo Jansen, de sus Strandbeest. Todo lo demás es diseño nuestro.

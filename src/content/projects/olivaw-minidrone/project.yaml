@@ -1,0 +1,25 @@
+name: Olivaw Minidrone
+group: flying
+order: 8
+line:
+  en: A drone kit that came without instructions, so we wrote them.
+  es: Un kit de dron que llegó sin instrucciones, así que las escribimos.
+about:
+  en: A bare board and bags of parts 1.6 mm long. We traced the circuit, drew every solder joint, and wrote our own firmware, a phone app and a bench tool for it.
+  es: Una placa vacía y bolsas de piezas de 1,6 mm. Trazamos el circuito, dibujamos cada soldadura y le escribimos firmware propio, una app y una herramienta de banco.
+today:
+  en: The kit is on the table as loose parts. Nothing is soldered yet.
+  es: El kit está sobre la mesa en piezas sueltas. Todavía no hay nada soldado.
+checked: 2026-12-25
+stages: { designed: yes, simulated: yes, printed: no, built: no, moves: no }
+repository: olivaw-minidrone
+licence: CERN-OHL-P-2.0
+credit: Based on Olivaw Minidrone by Juan Manuel Young Hoyos, Project Olivaw
+model: { az: 30, el: 26 }
+story:
+  - title: { en: What is in the bag, es: Lo que trae la bolsa }
+    text:
+      en: Four motors, four propellers, a small computer, a motion sensor and a battery. The manual puts them together with a check after every step.
+      es: Cuatro motores, cuatro hélices, un computador pequeño, un sensor de movimiento y una batería. El manual los une con una revisión después de cada paso.
+    show: { apart: true }
+    look: wide

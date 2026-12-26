@@ -1,0 +1,35 @@
+name: Lázaro
+long: { en: "“Lázaro, levántate y anda.” Lazarus, get up and walk.", es: "«Lázaro, levántate y anda.»" }
+group: robots
+order: 4
+line:
+  en: Two micro servos that learned to stand up by themselves.
+  es: Dos microservos que aprendieron a levantarse solos.
+about:
+  en: Nobody wrote its moves. A small neural network learned them in simulation by trying, and was then squeezed into whole numbers to fit a chip without a floating-point unit.
+  es: Nadie escribió sus movimientos. Una red neuronal pequeña los aprendió en simulación, intentando, y luego se comprimió a números enteros para caber en un chip sin unidad de punto flotante.
+today:
+  en: The whole chain works in simulation. Its three printed parts are sliced and wait for the printer.
+  es: Toda la cadena funciona en simulación. Sus tres piezas están listas para la impresora.
+checked: 2026-12-25
+stages: { designed: yes, simulated: yes, printed: no, built: no, moves: no }
+repository: Lazaro
+licence: CERN-OHL-P-2.0
+credit: Based on Lázaro by Juan Manuel Young Hoyos, Project Olivaw
+model: { az: 48, el: 12 }
+story:
+  - title: { en: From failing to standing, es: De fallar a levantarse }
+    text:
+      en: Each row is the same network a little later in its training. Red frames failed, green ones stood up.
+      es: Cada fila es la misma red un poco más tarde en su entrenamiento. Los marcos rojos fallaron, los verdes se levantaron.
+    show: { footage: learning }
+    look: black
+  - title: { en: Eight parts, es: Ocho piezas }
+    text:
+      en: A base, a bracket, an arm and two servos. It is the smallest robot here, on purpose, because the interesting part is the learning.
+      es: Una base, un soporte, un brazo y dos servos. Es el robot más pequeño de aquí, a propósito, porque lo interesante es el aprendizaje.
+    show: { apart: true }
+numbers:
+  - { value: 0.7 s, what: { en: "to get up, in the middle case", es: "para levantarse, en el caso medio" }, from: simulated }
+  - { value: 93 %, what: { en: of the falls end standing, es: de las caídas terminan de pie }, from: simulated }
+  - { value: "2", what: { en: servos, es: servos }, from: counted }

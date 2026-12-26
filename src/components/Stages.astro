@@ -1,0 +1,40 @@
+---
+/** Five steps from drawing to moving. Hatched: it happened in the computer. Solid: it happened on the bench. */
+import type { Speech } from '../i18n';
+import { OUTSIDE, STAGES, type Project } from '../lib/projects';
+
+interface Props { stages: NonNullable<Project['data']['stages']>; speech: Speech; bare?: boolean }
+const { stages, speech: { t }, bare = false } = Astro.props;
+---
+<ol class:list={{ bare }}>
+  {STAGES.map((stage, i) => (
+    <li style={`--i:${i}`}>
+      <span class:list={['cell', `is-${stages[stage]}`, { real: OUTSIDE.includes(stage) }]}></span>
+      <span class:list={['word', { hide: bare }]}>{t.stages[stage]}: </span>
+      <span class:list={['how', { hide: bare }]}>{t.how[stages[stage]]}</span>
+    </li>
+  ))}
+</ol>
+<style>
+  ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem; }
+  li { display: grid; gap: 0.1rem; align-content: start; line-height: 1.25; font-size: var(--small); }
+  .word { font-weight: 700; margin-top: 0.5rem; }
+  .how { color: var(--soft); }
+  .cell { position: relative; height: 2.6rem; background: var(--field); overflow: clip; }
+  .cell::before { content: ''; position: absolute; inset: 0; transform-origin: left; scale: 0 1; }
+  .cell.is-none { background: none; }
+  .cell.is-none::before { scale: 1 1; inset: calc(50% - 2px) 40%; background: var(--soft); }
+  .cell.is-yes::before { scale: 1 1; background: var(--orange); }
+  .cell.is-part::before { scale: 0.5 1; background: var(--orange); }
+  .cell.is-yes:not(.real)::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M-2 12L12 -2M-2 2L2 -2M8 12L12 8' stroke='%23f95b16' stroke-width='2.4'/%3E%3C/svg%3E"); }
+  .bare .cell { height: 100%; min-height: 2.9rem; }
+  .bare li { grid-template-rows: 1fr; }
+  .bare { height: 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .cell.is-yes::before, .cell.is-part::before { animation: fill linear both; animation-timeline: view(); animation-range: entry calc(10% + var(--i) * 14%) entry calc(90% + var(--i) * 14%); }
+    }
+  }
+  @keyframes fill { from { scale: 0 1; } }
+  @media (max-width: 40rem) { li:not(.bare *) { font-size: 0.8125rem; } .cell { height: 2rem; } ol { gap: 0.25rem; } }
+</style>

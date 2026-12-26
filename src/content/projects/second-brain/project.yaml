@@ -1,0 +1,12 @@
+name: Second Brain
+group: tools
+order: 29
+line:
+  en: The lessons behind every robot, one per note.
+  es: Las lecciones de cada robot, una por nota.
+today:
+  en: Grows with every build.
+  es: Crece con cada construcción.
+checked: 2026-12-25
+repository: P-Olivaw-Second-Brain
+licence: MIT

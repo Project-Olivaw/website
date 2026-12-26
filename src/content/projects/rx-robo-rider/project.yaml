@@ -1,0 +1,34 @@
+name: RX Robo Rider
+group: arms
+order: 10
+line:
+  en: Our black and gold SO-100 arm, and what it taught us about learning.
+  es: Nuestro brazo SO-100 negro y dorado, y lo que nos enseñó sobre aprender.
+about:
+  en: One arm is moved by hand, the other copies it, and the recordings train a policy. The arm works. Teaching it to work alone is the hard part.
+  es: Un brazo se mueve con la mano, el otro lo copia, y las grabaciones entrenan una política. El brazo funciona. Lo difícil es que trabaje solo.
+today:
+  en: It is built and follows a person's hand. On its own it still misses most grasps.
+  es: Está construido y sigue la mano de una persona. Por su cuenta todavía falla la mayoría de los agarres.
+checked: 2026-12-26
+stages: { designed: none, simulated: none, printed: yes, built: yes, moves: yes }
+repository: RX-Robo-Rider-Arm
+licence: CERN-OHL-P-2.0
+credit: Based on RX Robo Rider by Juan Manuel Young Hoyos, Project Olivaw
+cover:
+  file: ./on-the-desk.jpg
+  alt: { en: "The black and gold arm clamped to a white desk, gripper open, beside a keyboard.", es: "El brazo negro y dorado sujeto a un escritorio blanco, con la pinza abierta, junto a un teclado." }
+story:
+  - title: { en: Two hundred lessons, es: Doscientas lecciones }
+    text:
+      en: For a demo with two spoken orders we recorded 200 episodes with three cameras. The trained model understood the orders and missed most grasps. The notes say why we think so.
+      es: Para una demo con dos órdenes grabamos 200 episodios con tres cámaras. El modelo entrenado entendió las órdenes y falló la mayoría de los agarres. Las notas dicen por qué creemos que pasó.
+    show:
+      footage: teleoperation
+      wanted: { en: "One hand moves the leader arm and the gold one follows.", es: "Una mano mueve el brazo líder y el dorado lo sigue." }
+numbers:
+  - { value: "200", what: { en: recorded episodes for one demo, es: episodios grabados para una demo }, from: counted }
+  - { value: 125 517, what: { en: pictures in them, es: imágenes en ellos }, from: counted }
+credits:
+  en: Based on the SO-ARM100 by TheRobotStudio (Apache-2.0) and trained with LeRobot by Hugging Face.
+  es: Basado en el SO-ARM100 de TheRobotStudio (Apache-2.0) y entrenado con LeRobot de Hugging Face.

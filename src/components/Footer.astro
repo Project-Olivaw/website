@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import badge from '../assets/brand/olivaw-badge-512.png';
+import type { Speech } from '../i18n';
+interface Props { speech: Speech }
+const { speech: { t, to } } = Astro.props;
+---
+<footer class="black">
+  <div class="frame inside">
+    <h2>{t.footer.head}</h2>
+    <Image class="badge" src={badge} alt="Project Olivaw" width={220} height={220} format="avif" quality={70} loading="lazy" />
+    <nav aria-label={t.footer.head}>
+      <a href={to('projects')}>{t.nav.projects}</a>
+      <a href={to('showcases')}>{t.nav.showcases}</a>
+      <a href={to('workshop')}>{t.nav.workshop}</a>
+      <a href="https://github.com/Project-Olivaw">{t.footer.code}</a>
+      <a href="https://github.com/Project-Olivaw/website">{t.footer.site}</a>
+    </nav>
+    <p class="note">{t.footer.source} {t.footer.also} <a href="https://grisu.co">Grisú Studio</a></p>
+  </div>
+</footer>
+<style>
+  .inside { display: grid; grid-template-columns: 1fr auto; gap: clamp(1.5rem, 4vw, 3.5rem) 2rem; padding-block: calc(var(--gap) / 2) 2.5rem; align-items: end; }
+  h2 { align-self: start; }
+  .badge { width: clamp(7rem, 15vw, 13.75rem); height: auto; grid-row: span 2; align-self: start; }
+  nav { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; font-weight: 600; }
+  nav a { padding-block: 0.5rem; text-decoration: none; }
+  a:hover { text-decoration: underline; text-decoration-color: var(--orange); }
+  p { grid-column: 1 / -1; max-width: none; }
+</style>

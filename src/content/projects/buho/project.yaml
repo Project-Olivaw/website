@@ -1,0 +1,48 @@
+name: B.U.H.O.
+long:
+  en: Bench-top USB Head by Olivaw. Búho is Spanish for owl.
+  es: "Bench-top USB Head by Olivaw: una cabeza de escritorio por USB."
+group: robots
+order: 2
+line:
+  en: A desk owl that turns what your computer does into body language.
+  es: Un búho de escritorio que convierte lo que hace tu computador en lenguaje corporal.
+about:
+  en: It looks up when a message arrives, stares at you when something needs an answer, and sleeps when nothing happens. One USB-C cable. No battery, no Wi-Fi, no cloud.
+  es: Levanta la mirada cuando llega un mensaje, te mira fijo cuando algo necesita respuesta y duerme cuando no pasa nada. Un cable USB-C. Sin batería, sin Wi-Fi, sin nube.
+today:
+  en: Designed, and its software runs with a simulated body. Nothing is printed yet.
+  es: Diseñado, y su software funciona con un cuerpo simulado. Todavía no hay nada impreso.
+checked: 2026-12-25
+stages: { designed: yes, simulated: yes, printed: no, built: no, moves: no }
+repository: buho
+licence: CERN-OHL-P-2.0
+credit: Based on B.U.H.O. by Juan Manuel Young Hoyos, Project Olivaw
+model: { az: 28, el: 9 }
+story:
+  - title: { en: It is awake, es: Está despierto }
+    text:
+      en: This is the owl's own firmware logic, compiled for your browser. Move, and it looks. Pat its head. Tell it that a job is done, or that it failed.
+      es: Esta es la lógica del firmware del búho, compilada para tu navegador. Muévete y te mira. Tócale la cabeza. Dile que un trabajo terminó o que falló.
+    show: { showcase: owl }
+    look: black
+  - title: { en: Two servos and two displays, es: Dos servos y dos pantallas }
+    text:
+      en: The head turns and nods on two small servos. It is balanced on its axis, so it stays where it is with the servos off, and it stays quiet.
+      es: La cabeza gira y asiente con dos servos pequeños. Está equilibrada sobre su eje, así que se queda donde está con los servos apagados, y en silencio.
+    show: { apart: true }
+    look: wide
+  - title: { en: Anything can move it, es: Cualquier programa lo mueve }
+    text:
+      en: Programs say what happened, for example "done" or "needs you". The robot decides how that looks. It says that something happened, never what it was about.
+      es: Los programas dicen qué pasó, por ejemplo "terminado" o "te necesita". El robot decide cómo se ve. Dice que algo pasó, nunca de qué se trataba.
+    show:
+      picture:
+        file: ./states.jpg
+        alt: { en: "The simulated owl in eight states: nothing to do, busy, needs you twice, a message, done, failed and asleep.", es: "El búho simulado en ocho estados: nada que hacer, ocupado, te necesita dos veces, un mensaje, terminado, falló y dormido." }
+        note: { en: Renders from its simulator., es: Renders de su simulador. }
+    look: wide
+numbers:
+  - { value: 123 mm, what: { en: tall, es: de alto }, from: calculated }
+  - { value: "36", what: { en: printed pieces, es: piezas impresas }, from: counted }
+  - { value: 20 ms, what: { en: between two decisions, es: entre dos decisiones }, from: calculated }

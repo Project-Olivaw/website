@@ -1,0 +1,12 @@
+name: olivaw-hub
+group: tools
+order: 23
+line:
+  en: One program that receives a car's data and builds its map.
+  es: Un programa que recibe los datos de un carro y arma su mapa.
+today:
+  en: Runs with a simulated car.
+  es: Funciona con un carro simulado.
+checked: 2026-12-25
+repository: olivaw-hub
+licence: MIT

@@ -1,0 +1,16 @@
+title: { en: "The same robot after 0.5, 2.5 and 4.5 million steps, and at the end", es: "El mismo robot tras 0,5, 2,5 y 4,5 millones de pasos, y al final" }
+alt: { en: "A grid of simulated robots trying to stand up. In the first row all of them fail, further down almost all succeed.", es: "Una cuadrícula de robots simulados que intentan levantarse. En la primera fila fallan todos, más abajo casi todos lo logran." }
+kind: simulated
+filmed: '2026-11-28'
+seconds: 5
+width: 800
+height: 480
+sound: false
+poster: ./poster.jpg
+files:
+  - file: 480.av1.mp4
+    type: video/mp4; codecs="av01.0.08M.08"
+    height: 480
+  - file: 480.mp4
+    type: video/mp4; codecs="avc1.640028"
+    height: 480

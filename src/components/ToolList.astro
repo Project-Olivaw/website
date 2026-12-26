@@ -1,0 +1,26 @@
+---
+import type { Speech } from '../i18n';
+import type { Project } from '../lib/projects';
+interface Props { tools: Project[]; speech: Speech }
+const { tools, speech: { say } } = Astro.props;
+---
+<ul>
+  {tools.map(({ data }) => (
+    <li class="rise">
+      <a href={`https://github.com/Project-Olivaw/${data.repository}`}>
+        <strong>{data.name}</strong>
+        <span>{say(data.line)}</span>
+        <span class="soft">{say(data.today)}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  ul { display: grid; gap: 0.35rem; }
+  a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 3fr); gap: 0.25rem clamp(1rem, 2vw, 2rem); align-items: baseline; padding: 0.85rem 1.1rem; margin-inline: -1.1rem; text-decoration: none; transition: background-color var(--quick), color var(--quick), transform 420ms var(--servo); }
+  strong { font: 800 var(--medium) / 1.1 var(--display); letter-spacing: -0.01em; }
+  a:hover { background: var(--orange); color: #000; transform: translateX(0.6rem); }
+  a:hover .soft { color: #000; }
+  .soft { font-size: var(--small); }
+  @media (max-width: 60rem) { a { grid-template-columns: minmax(0, 34rem); } ul { gap: 0.6rem; } }
+</style>

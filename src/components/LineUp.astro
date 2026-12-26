@@ -1,0 +1,71 @@
+---
+/** Every robot that has a model, side by side at one scale, standing on one line. It prints itself while it passes the middle. */
+import { getImage } from 'astro:assets';
+import type { Speech } from '../i18n';
+import { sizeOf, still, type Project } from '../lib/projects';
+
+interface Props { projects: Project[]; speech: Speech }
+const { projects, speech: { t, say, to } } = Astro.props;
+const robots = await Promise.all(
+  projects.map(async (project) => {
+    const size = sizeOf(project);
+    // Three dots for a millimetre are enough for every screen: the row shows 1.1 to 2 pixels.
+    const picture = async (name: 'row-light' | 'row-dark' | 'row-whole') => {
+      const src = still(project, name);
+      return (await getImage({ src, format: 'avif', quality: 62, width: Math.min(src.width, Math.round(size.width * 3)) })).src;
+    };
+    const { light, dark, whole } = { light: await picture('row-light'), dark: await picture('row-dark'), whole: await picture('row-whole') };
+    return { project, size, light, dark, whole };
+  }),
+);
+const tallest = Math.max(...robots.map(({ size }) => size.height));
+---
+<div class="row" id="lineup" tabindex="0" role="group" aria-label={t.home.lineup[0]}>
+  <ul style={`--tallest:${tallest}`}>
+    {robots.map(({ project: { id, data }, size, light, dark, whole }) => (
+      <li style={`--w:${size.width};--h:${size.height}`}>
+        <a href={to(`projects/${id}`)} data-robot={id}>
+          <span class="robot" data-flies>
+            <img class="for-light" src={light} width={size.width * 3} height={size.height * 3} alt="" loading="lazy" decoding="async" />
+            <img class="for-dark" src={dark} width={size.width * 3} height={size.height * 3} alt="" loading="lazy" decoding="async" />
+            <span class="colours"><img src={whole} width={size.width * 3} height={size.height * 3} alt="" loading="lazy" decoding="async" /></span>
+          </span>
+          <strong>{data.name}</strong>
+          <span class="line">{say(data.line)}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+<style>
+  .row { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--edge); --mm: clamp(1px, 0.098vw, 1.7px); }
+  .row::-webkit-scrollbar { display: none; }
+  ul { display: flex; width: max-content; padding-inline: var(--edge); }
+  li { scroll-snap-align: start; }
+  a { display: grid; justify-items: start; text-decoration: none; padding-right: clamp(1.5rem, 3.4vw, 4rem); width: max(calc(var(--w) * var(--mm) + clamp(1.5rem, 3.4vw, 4rem)), 13.5rem); }
+  .robot { position: relative; display: block; width: calc(var(--w) * var(--mm)); height: calc(var(--h) * var(--mm)); margin-top: calc((var(--tallest) - var(--h)) * var(--mm)); transition: transform 500ms var(--servo); }
+  .robot img { width: 100%; height: 100%; }
+  /* The table they all stand on. */
+  a::before { content: ''; grid-row: 2; width: calc(100% + clamp(1.5rem, 3.4vw, 4rem)); height: 3px; background: var(--ink); margin-bottom: 1rem; }
+  li:first-child a::before { margin-left: calc(var(--edge) * -1); width: calc(100% + clamp(1.5rem, 3.4vw, 4rem) + var(--edge)); }
+  li:last-child { margin-right: calc(var(--edge) * -1); padding-right: var(--edge); }
+  li:last-child a::before { width: calc(100% + 4rem + var(--edge)); }
+  ul { overflow-x: clip; }
+  .colours { position: absolute; inset: 0; clip-path: inset(calc((1 - var(--made, 0)) * 100%) 0 0 0); }
+  .colours::after { content: ''; position: absolute; inset: calc((1 - var(--made, 0)) * 100%) -4% auto; height: 2px; background: var(--orange); opacity: min(1, var(--made, 0) * 40, (1 - var(--made, 0)) * 40); }
+  strong { font: 800 var(--medium) / 1.1 var(--display); letter-spacing: -0.01em; }
+  .line { max-width: 15rem; margin-top: 0.35rem; font-size: var(--small); line-height: 1.35; }
+  li { --made: 0; }
+  @media (hover: hover) {
+    li { transition: --made 900ms cubic-bezier(0.45, 0, 0.3, 1); }
+    li:hover, li:focus-within { --made: 1; }
+    a:active .robot { transform: scale(0.97); }
+  }
+  @media (hover: none) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view(inline)) {
+      li { animation: made linear both; animation-timeline: view(inline); animation-range: cover 24% cover 48%; }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { li { transition: none; } }
+  @keyframes made { from { --made: 0; } to { --made: 1; } }
+</style>

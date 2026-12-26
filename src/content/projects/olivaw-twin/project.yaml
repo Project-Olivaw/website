@@ -1,0 +1,19 @@
+name: olivaw-twin
+group: tools
+order: 20
+line:
+  en: Simulates a robot, records the real one and lays one over the other.
+  es: Simula un robot, graba el real y pone uno sobre el otro.
+today:
+  en: Tested. No real robot has been recorded with it yet.
+  es: Probado. Todavía no ha grabado a un robot real.
+checked: 2026-12-25
+repository: olivaw-twin
+licence: MIT
+about:
+  en: A simulated run and a real run are the same kind of file, with the same names, units and signs. So the viewer can put both in one picture and show where the simulation is wrong.
+  es: Una corrida simulada y una real son el mismo tipo de archivo, con los mismos nombres, unidades y signos. Así el visor puede poner las dos en una imagen y mostrar dónde se equivoca la simulación.
+cover:
+  file: ./viewer.jpg
+  alt: { en: "The viewer of olivaw-twin: two simulated runs of the walker, one solid and one transparent, with their curves.", es: "El visor de olivaw-twin: dos corridas simuladas del caminante, una sólida y otra transparente, con sus curvas." }
+  note: { en: Both runs in this picture are simulated., es: Las dos corridas de esta imagen son simuladas. }

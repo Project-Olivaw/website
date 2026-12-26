@@ -1,0 +1,105 @@
+---
+import Footage from '../../components/Footage.astro';
+import LineUp from '../../components/LineUp.astro';
+import Photo from '../../components/Photo.astro';
+import Show from '../../components/Show.astro';
+import ToolList from '../../components/ToolList.astro';
+import { languageOf, languagePaths, speak } from '../../i18n';
+import Page from '../../layouts/Page.astro';
+import { allProjects, hasPage, modelOf } from '../../lib/projects';
+import Film from '../../showcases/film/Piece.astro';
+
+export const getStaticPaths = languagePaths;
+const speech = speak(languageOf(Astro.params.lang));
+const { t, to, say } = speech;
+const projects = await allProjects();
+const of = (id: string) => projects.find((p) => p.id === id)!;
+const [potro, arm, lamp] = [of('potro'), of('rx-robo-rider'), of('dummy-13-lamp')];
+---
+<Page {speech} title={t.home.title} description={t.home.description} path="">
+  <Film {speech} project={potro} />
+
+  <section class="part">
+    <div class="frame head">
+      <h2 class="rise">{t.home.lineup[0]}</h2>
+      <p class="rise" style="--i:1">{t.home.lineup[1]}</p>
+    </div>
+    <LineUp projects={projects.filter((p) => modelOf(p) && hasPage(p))} {speech} />
+    <div class="frame more switches">
+      <a class="action" href={to('projects')}>{t.home.allProjects}</a>
+      <button class="switch" type="button" data-row="lineup" hidden>{t.home.further}</button>
+    </div>
+  </section>
+
+  <section>
+    <Show name="owl" {speech} project={of('buho')}>
+      <h2>{t.home.owl[0]}</h2>
+      <p class="under">{t.home.owl[1]}</p>
+    </Show>
+  </section>
+
+  <section class="part">
+    <Show name="leg" {speech} project={potro}>
+      <div class="head"><h2>{t.home.leg[0]}</h2><p>{t.home.leg[1]}</p></div>
+    </Show>
+  </section>
+
+  <section class="part">
+    <div class="frame head">
+      <h2 class="rise">{t.home.real[0]}</h2>
+      <p class="rise" style="--i:1">{t.home.real[1]}</p>
+    </div>
+    <div class="frame real">
+      <a class="arm" href={to(`projects/${arm.id}`)} data-robot={arm.id}>
+        <Photo picture={arm.data.cover!} {speech} sizes="(min-width: 60rem) 42vw, 100vw" name="flies" />
+        <h3>{arm.data.name}</h3>
+        <p>{say(arm.data.today)}</p>
+      </a>
+      <div class="joint">
+        <Footage project={potro} name="pivot-test" wanted="" {speech} sizes="50vw" />
+        <h3><a href={to(`projects/${potro.id}`)}>{potro.data.name}</a></h3>
+        <p>{say(potro.data.today)}</p>
+      </div>
+      <a class="lamp black" href={to(`projects/${lamp.id}`)} data-robot={lamp.id}>
+        <Photo picture={lamp.data.cover!} {speech} sizes="(min-width: 60rem) 55vw, 100vw" name="flies" />
+        <div><h3>{lamp.data.name}</h3><p>{say(lamp.data.today)}</p></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="part">
+    <Show name="map" {speech} project={of('olivaw-car')}>
+      <h2>{t.home.map[0]}</h2>
+      <p class="under">{t.home.map[1]}</p>
+    </Show>
+    <p class="frame more"><a class="action" href={to('showcases')}>{t.home.more}</a></p>
+  </section>
+
+  <section class="part">
+    <div class="frame head">
+      <h2 class="rise">{t.home.tools[0]}</h2>
+      <p class="rise" style="--i:1">{t.home.tools[1]}</p>
+    </div>
+    <div class="frame"><ToolList tools={projects.filter((p) => p.data.group === 'tools')} {speech} /></div>
+  </section>
+</Page>
+<style>
+  .head { display: grid; gap: 1rem; margin-bottom: clamp(1.5rem, 3vw, 3rem); }
+  .under { margin-top: 1.1rem; }
+  .more { margin-top: clamp(2rem, 4vw, 3.5rem); max-width: none; }
+  .real { display: grid; gap: clamp(2.5rem, 5vw, 5rem) clamp(1rem, 3vw, 3rem); }
+  .real a { text-decoration: none; }
+  .real h3 { margin: 1.1rem 0 0.35rem; }
+  .lamp { display: block; overflow: clip; }
+  .lamp > div { padding: 0 clamp(1.1rem, 2.4vw, 2.2rem) clamp(1.1rem, 2.4vw, 2.2rem); }
+  .lamp h3 { margin-top: 0.5rem; }
+  .lamp :global(figcaption) { padding-inline: clamp(1.1rem, 2.4vw, 2.2rem); }
+  .arm :global(img), .lamp :global(img) { transition: scale 900ms var(--out); }
+  .arm:hover :global(img), .lamp:hover :global(img) { scale: 1.03; }
+  @media (min-width: 60rem) {
+    .head { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: end; column-gap: clamp(1rem, 3vw, 3rem); }
+    .real { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .arm { grid-row: span 2; }
+    .arm :global(img) { aspect-ratio: 3 / 4.35; object-fit: cover; }
+  }
+</style>

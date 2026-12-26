@@ -1,0 +1,35 @@
+name: Olivaw Rover
+group: robots
+order: 5
+line:
+  en: A four-wheel rover that must know where it is.
+  es: Un rover de cuatro ruedas que tiene que saber dónde está.
+about:
+  en: Wheel encoders, a gyroscope, a lidar and a depth camera, with a Jetson on the upper deck. Its first job is dull and hard. Drive a square and come back to the same spot.
+  es: Encoders, giroscopio, lidar y cámara de profundidad, con una Jetson en la plataforma superior. Su primer trabajo es aburrido y difícil. Recorrer un cuadrado y volver al mismo punto.
+today:
+  en: Designed and simulated. Not built.
+  es: Diseñado y simulado. Sin construir.
+checked: 2026-12-25
+stages: { designed: yes, simulated: yes, printed: no, built: no, moves: no }
+repository: olivaw-rover
+licence: CERN-OHL-P-2.0
+credit: Based on Olivaw Rover by Juan Manuel Young Hoyos, Project Olivaw
+model: { az: 36, el: 18, tall: 165 }
+story:
+  - title: { en: Shell off, es: Sin carrocería }
+    text:
+      en: Panels, lidar tower, camera, computer, motor drivers, batteries. Every layer comes off without touching the one below.
+      es: Paneles, torre del lidar, cámara, computador, controladores, baterías. Cada capa sale sin tocar la de abajo.
+    show: { apart: true }
+    look: wide
+  - title: { en: Wheels get lost, es: Las ruedas se pierden }
+    text:
+      en: In simulation, a 16 m lap measured by the wheels ends 43.5 cm away from where it began, on average. With the gyroscope mixed in it ends 6.5 cm away.
+      es: En simulación, una vuelta de 16 m medida por las ruedas termina en promedio a 43,5 cm de donde empezó. Sumando el giroscopio termina a 6,5 cm.
+    show: { showcase: map }
+    look: wide
+numbers:
+  - { value: 6.5 cm, what: { en: "error after 16 m, wheels and gyroscope", es: "de error tras 16 m, ruedas y giroscopio" }, from: simulated }
+  - { value: 43.5 cm, what: { en: "error after 16 m, wheels only", es: "de error tras 16 m, solo ruedas" }, from: simulated }
+  - { value: "69", what: { en: printed pieces with the shell, es: piezas impresas con carrocería }, from: counted }

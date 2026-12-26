@@ -1,0 +1,49 @@
+---
+/** One part of a project's story: a title, a text and one thing to look at. */
+import type { Speech } from '../i18n';
+import type { Project } from '../lib/projects';
+import { isShowcase, showcases } from '../showcases';
+import Footage from './Footage.astro';
+import Photo from './Photo.astro';
+import Show from './Show.astro';
+
+interface Props { project: Project; chapter: Project['data']['story'][number]; speech: Speech; turned: boolean }
+const { project, chapter: { title, text, show, look }, speech, turned } = Astro.props;
+const name = show && ('apart' in show ? 'apart' : 'showcase' in show ? show.showcase : undefined);
+if (name && !isShowcase(name)) throw new Error(`${project.id}: there is no showcase "${name}". There are: ${Object.keys(showcases).join(', ')}.`);
+---
+{
+  name && isShowcase(name) ? (
+    <section class="part live">
+      <Show {name} {speech} {project}>
+        <div class="words">
+          <h2>{speech.say(title)}</h2>
+          <p>{speech.say(text)}</p>
+        </div>
+      </Show>
+    </section>
+  ) : (
+    <section class:list={['part', look, { black: look === 'black', turned }]}>
+      <div class="frame inside">
+        <div class="words">
+          <h2 class="rise">{speech.say(title)}</h2>
+          <p class="rise" style="--i:1">{speech.say(text)}</p>
+        </div>
+        {show && 'picture' in show && <div class="shown"><Photo picture={show.picture} {speech} sizes={look === 'side' ? '(min-width: 60rem) 58vw, 100vw' : '100vw'} /></div>}
+        {show && 'footage' in show && <div class="shown"><Footage {project} name={show.footage} wanted={show.wanted} {speech} /></div>}
+      </div>
+    </section>
+  )
+}
+<style>
+  .words { display: grid; gap: 1.1rem; }
+  .live .words { max-width: 36rem; }
+  .inside { display: grid; gap: clamp(1.5rem, 3vw, 3rem); }
+  .black { padding-block: calc(var(--gap) * 0.6); }
+  @media (min-width: 60rem) {
+    .side .inside, .black .inside { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; }
+    .turned.side .inside { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+    .turned.side .words { order: 2; }
+    .wide .words { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
+  }
+</style>

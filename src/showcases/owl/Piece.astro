@@ -1,0 +1,42 @@
+---
+/** B.U.H.O. thinking for itself: `buho-core` in the browser, its head and its two displays on its own CAD. */
+import Still from '../../components/Still.astro';
+import type { Speech } from '../../i18n';
+import { allProjects, modelOf } from '../../lib/projects';
+
+interface Props { speech: Speech }
+const { speech: { t } } = Astro.props;
+const project = (await allProjects()).find((p) => p.id === 'buho')!;
+const states = ['working', 'needs_you', 'message', 'done', 'failed'] as const;
+---
+<div class="owl black" data-piece="owl" data-set={JSON.stringify({ model: modelOf(project), real: project.data.model!.real })}>
+  <div class="inside frame">
+    <div class="words"><slot /></div>
+    <div class="picture">
+      <Still {project} look="now" alt={t.project.still(project.data.name)} sizes="(min-width: 60rem) 50vw, 100vw" class="still" />
+      <canvas data-at="canvas" tabindex="0" role="img" aria-label={t.project.model(project.data.name)}></canvas>
+    </div>
+    <div class="controls">
+      <div class="switches" role="group" aria-label={t.owl.label}>
+        {states.map((state) => <button class="switch" type="button" data-state={state}>{t.owl[state]}</button>)}
+        <button class="switch" type="button" data-at="pat">{t.owl.pat}</button>
+        <button class="switch" type="button" data-at="colours" aria-pressed="false">{t.project.colours}</button>
+      </div>
+      <p class="note" data-at="asleep" data-only="live" aria-live="polite"><span hidden>{t.owl.asleep}</span></p>
+    </div>
+  </div>
+</div>
+<style>
+  .inside { display: grid; grid-template: 'words picture' auto 'controls picture' 1fr / minmax(0, 5fr) minmax(0, 7fr); gap: 2.25rem clamp(1rem, 3vw, 3rem); padding-block: calc(var(--gap) * 0.42); }
+  .words { grid-area: words; padding-top: clamp(0rem, 6vw, 6rem); }
+  .controls { grid-area: controls; display: grid; gap: 1rem; align-content: start; }
+  .picture { grid-area: picture; position: relative; height: min(50rem, 86svh); }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+  .picture :global(.still) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 300ms; }
+  [data-live='yes'] .picture :global(.still) { opacity: 0; }
+  .note { min-height: 1.6em; }
+  @media (max-width: 60rem) {
+    .inside { grid-template: 'words' 'picture' 'controls' / minmax(0, 1fr); gap: 1rem; }
+    .picture { height: min(34rem, 100vw); }
+  }
+</style>

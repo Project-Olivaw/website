@@ -1,0 +1,90 @@
+---
+/** POTRO from the side, its linkage solved while somebody turns the crank. The drawing is here without any script. */
+import type { Speech } from '../../i18n';
+import { modelOf, type Project } from '../../lib/projects';
+import { AXLES, legJoints } from '../../lib/linkage';
+import { BOX, body, footprint, lift, NAMES, NEAR, PARTS, pins, START } from './draw';
+
+interface Props { speech: Speech; project: Project }
+const { speech: { t }, project } = Astro.props;
+const joints = Object.fromEntries(NAMES.map((leg) => [leg, legJoints(leg, START)]));
+const order = ['rl', 'fl', 'rr', 'fr'] as const;
+const crank = joints[NEAR]!.A;
+---
+<div class="leg" data-piece="leg" data-set={JSON.stringify({ model: modelOf(project) })}>
+  <div class="words frame"><slot /></div>
+  <div class="picture" style={`--ratio:${BOX.w / BOX.h}`}>
+  <canvas data-at="canvas" aria-hidden="true"></canvas>
+  <svg viewBox={`${BOX.x} ${BOX.y} ${BOX.w} ${BOX.h}`} aria-hidden="true">
+    <g data-at="ticks">{Array.from({ length: 101 }, (_, i) => (i - 50) * 10).map((x) => <path class="tick" d={`M${x} 0v${x % 50 ? 4 : 9}`} />)}</g>
+    <g data-at="strides">{Array.from({ length: 13 }, (_, i) => (i - 6) * 63).map((x) => <path class="stride" d={`M${x} 0v14`} />)}</g>
+    <path class="ground" d="M-700 0H700" />
+    <g data-at="body" transform={body(START)}>
+      <g class="drawing"><g class="shell">
+        <path d="M-88 14L-96 34L-86 52L-20 64L58 62L92 46L96 28L84 14Z" transform="scale(1 -1)" />
+        <path d="M-70 -20H70V14H-70Z" transform="scale(1 -1)" />
+        <path d="M96 40L128 40L134 34V12L128 6H100L92 16Z" transform="scale(1 -1)" />
+        <circle cx="121" cy="-23" r="7" />
+        <path d="M-78 56V96" transform="scale(1 -1)" />
+      </g>
+      {order.map((leg) => (
+        <g class:list={['one', leg === NEAR ? 'near' : 'line']}>
+          {Object.entries(PARTS).map(([part, path]) => <Fragment><path class={part} data-part={`${leg}-${part}`} d={path(joints[leg]!)} />{leg !== NEAR && <path class={`${part} inner`} data-part={`${leg}-${part}`} d={path(joints[leg]!)} />}</Fragment>)}
+          <path class="pins" data-part={`${leg}-pins`} d={pins(joints[leg]!)} />
+        </g>
+      ))}</g>
+      <g class="way">{footprint(NEAR).map(([x, z]) => <circle cx={x.toFixed(1)} cy={(-z).toFixed(1)} r="0.95" />)}</g>
+      <circle class="wheel" cx={AXLES / 2} cy="0" r="15" />
+      <path class="arm" data-at="arm" d={`M${AXLES / 2} 0L${crank[0].toFixed(2)} ${(-crank[1]).toFixed(2)}`} />
+      <circle class="grip" data-at="grip" cx={crank[0].toFixed(2)} cy={(-crank[1]).toFixed(2)} r="4.6" />
+      <circle class="reach" data-at="reach" cx={AXLES / 2} cy="0" r="30" />
+    </g>
+  </svg>
+  </div>
+  <div class="controls frame">
+    <label>
+      <span>{t.leg.label}</span>
+      <input type="range" min="0" max="360" step="1" value={Math.round((START * 180) / Math.PI)} data-at="crank" />
+    </label>
+    <p class="numbers"><b data-at="angle">{Math.round((START * 180) / Math.PI)}°</b> {t.leg.turned}</p>
+    <p class="numbers"><b data-at="lift">{lift(START).toFixed(1)} mm</b> {t.leg.height}</p>
+    <div class="switches"><button class="switch" type="button" data-at="walk" data-walk={t.leg.walk} data-stop={t.leg.stop} aria-pressed="false">{t.leg.walk}</button></div>
+  </div>
+</div>
+<style>
+  .leg { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .words { position: relative; z-index: 1; }
+  /* Width and height in the proportions of the drawing: the canvas and the lines on top of it share their millimetres. */
+  .picture { position: relative; justify-self: center; width: min(100%, 78svh * var(--ratio)); aspect-ratio: var(--ratio); margin-top: 1rem; }
+  canvas, svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  svg { overflow: visible; touch-action: pan-y; }
+  .leg { overflow: clip; }
+  [data-solid] .drawing { display: none; }
+  path, circle { fill: none; stroke: var(--line); stroke-width: 0.55; stroke-linejoin: round; stroke-linecap: round; }
+  .tick { stroke-width: 0.35; }
+  .stride { stroke: var(--orange); stroke-width: 0.9; }
+  .ground { stroke-width: 0.8; }
+  .shell path, .shell circle { fill: var(--sheet); }
+  /* A bar is a thick line; the drawn ones are the same line with a thinner one in the colour of the paper on top. */
+  .one path { stroke-width: 8.5; }
+  .near path { stroke: var(--orange); }
+  .near .upper, .near .lower { stroke-width: 7; }
+  .near .pins { stroke: #1f1d1a; stroke-width: 4.2; }
+  .line .inner { stroke: var(--sheet); stroke-width: 7.4; }
+  .line .inner.upper, .line .inner.lower { stroke-width: 7.4; }
+  .line .pins { stroke-width: 3; }
+  .way circle { fill: var(--ink); stroke: var(--ground); stroke-width: 0.5; }
+  .wheel { stroke-width: 0.6; stroke-dasharray: 1.6 2.2; }
+  .arm { stroke-width: 4.5; stroke: var(--line); }
+  .grip { fill: var(--sheet); stroke-width: 1.8; transition: r 260ms var(--servo); }
+  .reach { stroke: none; fill: transparent; cursor: grab; touch-action: none; }
+  .reach:hover ~ .grip, .grip:has(+ .reach:hover) { r: 6.4px; }
+  .reach:active { cursor: grabbing; }
+  .controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem clamp(1.5rem, 4vw, 4rem); margin-top: 1.5rem; }
+  label { display: grid; gap: 0.35rem; flex: 1 1 16rem; font-weight: 600; }
+  input { width: 100%; height: 2.4rem; accent-color: var(--orange); }
+  .controls p { min-width: 8.5rem; }
+  b { display: block; font: 800 var(--medium) / 1.1 var(--display); }
+  /* On a phone the front half is enough. */
+  @media (max-width: 50rem) { .picture { width: 185vw; max-width: none; justify-self: start; margin-left: -76vw; } }
+</style>

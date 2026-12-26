@@ -1,0 +1,12 @@
+name: olivaw-pilot
+group: tools
+order: 25
+line:
+  en: A phone app that drives the car over Bluetooth.
+  es: Una app que maneja el carro por Bluetooth.
+today:
+  en: Written and tested without the car.
+  es: Escrita y probada sin el carro.
+checked: 2026-12-25
+repository: olivaw-pilot
+licence: MIT

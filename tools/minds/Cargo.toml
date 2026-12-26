@@ -1,0 +1,24 @@
+# The robots' own code for the browser: the owl's mind (buho-core) and the eyes (eyes-core), compiled to WebAssembly.
+# ./build.sh writes src/lib/minds/minds.wasm. The site does not need Rust: the result is committed.
+[package]
+name = "minds"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+buho-core = { git = "https://github.com/Project-Olivaw/buho", rev = "ec5e7121472e99263953d292da7a0fcf01753c45" }
+eyes-core = { git = "https://github.com/Project-Olivaw/olivaw-eyes", rev = "cdc98c74966a8d63354ea441486cab93dd317d84" }
+heapless = "0.9"
+buho-proto = { git = "https://github.com/Project-Olivaw/buho", rev = "ec5e7121472e99263953d292da7a0fcf01753c45" }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,56 @@
+---
+/**
+ * A robot from its own CAD. It turns and comes apart while the page scrolls past, and it can be turned by hand.
+ * Without a script or with less motion there are two pictures: together and apart.
+ */
+import Still from '../../components/Still.astro';
+import type { Speech } from '../../i18n';
+import { modelOf, type Project } from '../../lib/projects';
+
+interface Props { speech: Speech; project: Project }
+const { speech: { t }, project } = Astro.props;
+const { name, model } = project.data;
+if (!model) throw new Error(`${project.id}: "apart" needs a model.parts and a "model" entry in project.yaml.`);
+const set = { slug: project.id, model: modelOf(project), real: model.real, az: model.az, el: model.el };
+---
+<div class="apart" data-piece="apart" data-set={JSON.stringify(set)}>
+  <div class="stage">
+    <div class="picture">
+      <Still {project} look="now" alt={t.project.still(name)} sizes="(min-width: 60rem) 60vw, 100vw" class="still together" />
+      <Still {project} look="apart" alt={t.project.apart(name)} sizes="(min-width: 60rem) 60vw, 100vw" class="still taken" />
+      <canvas data-at="canvas" tabindex="0" role="img" aria-label={t.project.model(name)}></canvas>
+    </div>
+    <div class="words frame"><slot />
+      <div class="switches"><button class="switch" type="button" data-at="colours" aria-pressed="false">{t.project.colours}</button></div>
+    </div>
+  </div>
+</div>
+<style>
+  .stage { display: grid; min-height: 100svh; }
+  .stage > * { grid-area: 1 / 1; }
+  .picture { position: relative; min-height: 100svh; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+  canvas:active { cursor: grabbing; }
+  .picture :global(.still) { position: absolute; right: 4%; top: 6%; height: 88%; width: auto; object-fit: contain; transition: opacity 300ms; }
+  .picture :global(.taken) { opacity: 0; }
+  [data-live='yes'] .picture :global(.still) { opacity: 0; }
+  .words { align-self: start; position: relative; pointer-events: none; padding-top: clamp(1.5rem, 5vw, 4.5rem); display: grid; gap: 1.5rem; }
+  .words :global(a), .words :global(button) { pointer-events: auto; }
+  @media (prefers-reduced-motion: no-preference) {
+    .apart { height: 270svh; }
+    .stage { position: sticky; top: 0; }
+    @supports (animation-timeline: view()) {
+      .apart { view-timeline: --apart; }
+      .apart:not([data-live='yes']) :global(.together) { animation: gone linear both; animation-timeline: --apart; animation-range: contain 25% contain 45%; }
+      .apart:not([data-live='yes']) :global(.taken) { animation: gone linear reverse both; animation-timeline: --apart; animation-range: contain 25% contain 45%; }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .picture :global(.together) { left: 0; right: auto; width: 50%; }
+    .picture :global(.taken) { opacity: 1; width: 50%; right: 0; }
+  }
+  @keyframes gone { to { opacity: 0; } }
+  @media (max-width: 60rem) {
+    .picture :global(.still) { right: 0; top: auto; bottom: 0; width: 100%; height: 66%; }
+  }
+</style>

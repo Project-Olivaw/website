@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import Stages from '../../../components/Stages.astro';
+import Still from '../../../components/Still.astro';
+import ToolList from '../../../components/ToolList.astro';
+import { GROUPS } from '../../../content.config';
+import { languageOf, languagePaths, speak } from '../../../i18n';
+import Page from '../../../layouts/Page.astro';
+import { allProjects, hasPage, modelOf, STAGES } from '../../../lib/projects';
+
+export const getStaticPaths = languagePaths;
+const speech = speak(languageOf(Astro.params.lang));
+const { t, to, say } = speech;
+const projects = await allProjects();
+const groups = GROUPS.filter((g) => g !== 'tools').map((group) => ({ group, list: projects.filter((p) => p.data.group === group && hasPage(p)) })).filter(({ list }) => list.length);
+---
+<Page {speech} title={t.projects.title} description={t.projects.description} path="projects">
+  <section class="frame top">
+    <h1 class="arrive">{t.projects.head}</h1>
+    <p class="arrive" style="--i:1">{t.projects.intro}</p>
+  </section>
+
+  <section class="frame board" aria-label={t.projects.head}>
+    <div class="columns" aria-hidden="true"><div>{STAGES.map((stage) => <span>{t.stages[stage]}</span>)}</div></div>
+    {groups.map(({ group, list }) => (
+      <div class="group">
+        <h2 class:list={{ hide: group === 'robots' }}>{t.projects.groups[group]}</h2>
+        <ul>
+          {list.map((project) => ({ project, ...project })).map(({ project, id, data }) => (
+            <li>
+              <a href={to(`projects/${id}`)} data-robot={id}>
+                <span class="picture" data-flies>
+                  {modelOf(project) ? (
+                    <Fragment>
+                      <Still {project} alt="" sizes="9rem" />
+                      <span class="colours"><Still {project} look="whole" alt="" sizes="9rem" /></span>
+                    </Fragment>
+                  ) : data.cover && <Image src={data.cover.file} alt="" width={288} height={288} fit="cover" format="avif" quality={60} loading="lazy" />}
+                </span>
+                <span class="who"><strong>{data.name}</strong><span>{say(data.line)}</span></span>
+                {data.stages ? <Stages stages={data.stages} {speech} bare /> : <span class="note open">{say(data.today)}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+
+  <section class="part frame">
+    <h2 class="rise">{t.projects.tools}</h2>
+    <p class="rise intro" style="--i:1">{t.projects.toolsIntro}</p>
+    <ToolList tools={projects.filter((p) => p.data.group === 'tools')} {speech} />
+  </section>
+</Page>
+<style>
+  .top { padding-block: clamp(2.5rem, 7vw, 6.5rem) clamp(2rem, 4vw, 4rem); display: grid; gap: 1.25rem; }
+  .columns, li a { display: grid; grid-template-columns: 7.5rem minmax(0, 6fr) minmax(0, 7fr); column-gap: clamp(1rem, 2vw, 2rem); }
+  .columns { position: sticky; top: 0; z-index: 2; background: var(--ground); padding-block: 0.7rem; font-weight: 700; font-size: var(--small); }
+  .columns div { grid-column: 3; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem; }
+  .group { margin-bottom: clamp(2rem, 4vw, 4rem); }
+  .group h2 { font-size: var(--medium); margin-bottom: 0.6rem; }
+  .board ul { display: grid; gap: 0.4rem; }
+  li a { text-decoration: none; align-items: stretch; }
+  .picture { position: relative; min-height: 7.5rem; background: var(--field); overflow: clip; --made: 0; transition: --made 700ms cubic-bezier(0.45, 0, 0.3, 1); }
+  .picture :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .colours { position: absolute; inset: 0; background: var(--field); clip-path: inset(calc((1 - var(--made)) * 100%) 0 0 0); }
+  a:hover .picture, a:focus-visible .picture { --made: 1; }
+  .who { display: grid; align-content: center; gap: 0.15rem; padding: 0.7rem 0; transition: transform 420ms var(--servo); }
+  strong { font: 800 clamp(1.25rem, 2.3vw, 2.2rem) / 1.05 var(--display); letter-spacing: -0.02em; }
+  a:hover .who { transform: translateX(0.6rem); }
+  a:hover strong { color: var(--accent); }
+  .open { align-self: center; }
+  .intro { margin: 1rem 0 clamp(1.5rem, 3vw, 3rem); }
+  @media (max-width: 60rem) {
+    .columns { font-size: 0.8125rem; }
+    .columns div { grid-column: 1 / -1; gap: 0.25rem; }
+    li a { grid-template-columns: 5rem minmax(0, 1fr); row-gap: 0.5rem; }
+    .picture { min-height: 5rem; }
+    li a > :global(ol), li a > .open { grid-column: 1 / -1; }
+    .board ul { gap: 1.1rem; }
+    .who { padding: 0.35rem 0; }
+  }
+</style>

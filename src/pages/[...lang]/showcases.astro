@@ -1,0 +1,40 @@
+---
+import Show from '../../components/Show.astro';
+import { languageOf, languagePaths, speak } from '../../i18n';
+import Page from '../../layouts/Page.astro';
+import { allProjects, hasPage } from '../../lib/projects';
+import { showcases, type ShowcaseName } from '../../showcases';
+
+export const getStaticPaths = languagePaths;
+const speech = speak(languageOf(Astro.params.lang));
+const { t, to } = speech;
+const projects = await allProjects();
+const order: ShowcaseName[] = ['push', 'owl', 'leg', 'map', 'eyes', 'apart'];
+const names = [...order, ...(Object.keys(showcases) as ShowcaseName[]).filter((n) => !order.includes(n))];
+---
+<Page {speech} title={t.showcases.title} description={t.showcases.description} path="showcases">
+  <section class="frame top">
+    <h1 class="arrive">{t.showcases.head}</h1>
+    <p class="arrive" style="--i:1">{t.showcases.intro}</p>
+    <nav class="arrive switches" style="--i:2" aria-label={t.showcases.title}>{names.map((name) => <a class="switch" href={`#${name}`}>{t[name].title}</a>)}</nav>
+  </section>
+  {names.map((name) => {
+    const project = projects.find((p) => p.id === showcases[name].from)!;
+    return (
+      <section id={name} class:list={['part', name]}>
+        <Show {name} {speech} {project}>
+          <div class="words">
+            <h2>{t[name].title}</h2>
+            <p>{t[name].text}</p>
+            <p class="note">{t.showcases.from} <a href={hasPage(project) ? to(`projects/${project.id}`) : `https://github.com/Project-Olivaw/${project.data.repository}`}>{project.data.name}</a></p>
+          </div>
+        </Show>
+      </section>
+    );
+  })}
+</Page>
+<style>
+  .top { padding-block: clamp(2.5rem, 7vw, 6.5rem) clamp(1rem, 2vw, 2rem); display: grid; gap: 1.5rem; }
+  .words { display: grid; gap: 1.1rem; max-width: 36rem; }
+  .owl { padding-block: 0; }
+</style>

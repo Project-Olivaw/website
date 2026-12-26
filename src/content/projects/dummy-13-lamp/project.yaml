@@ -1,0 +1,41 @@
+name: Dummy 13 lamp
+group: objects
+order: 11
+line:
+  en: Our remix of a jointed figure that holds its head up to be your desk lamp.
+  es: Nuestro remix de una figura articulada que levanta la cabeza para ser tu lámpara.
+about:
+  en: The printers need something to do between robots. This figure poses, carries its cable in a backpack and wears one of eight sets of armour.
+  es: Las impresoras necesitan algo que hacer entre robot y robot. Esta figura posa, lleva el cable en una mochila y viste una de ocho armaduras.
+today:
+  en: One lamp is built and it lights. The armour is designed and waits for the printer.
+  es: Hay una lámpara construida y enciende. Las armaduras están diseñadas y esperan la impresora.
+checked: 2026-12-25
+stages: { designed: yes, simulated: none, printed: yes, built: yes, moves: none }
+repository: dummy-13-lamp
+licence: mixed
+cover:
+  file: ./lamp-dark.jpg
+  alt: { en: "Render of a red jointed figure with a lamp for a head, its cable running to a switch box.", es: "Render de una figura roja articulada con una lámpara por cabeza, y su cable hacia una caja con interruptor." }
+  note: { en: Render of the lamp. Pictures CC BY-NC-SA 4.0., es: Render de la lámpara. Imágenes CC BY-NC-SA 4.0. }
+story:
+  - title: { en: Eight sets of armour, es: Ocho armaduras }
+    text:
+      en: Ronin, drake, cathedral, halcyon, kitsune, anubis, solflor and nautilus. They clip onto the same figure.
+      es: Ronin, drake, cathedral, halcyon, kitsune, anubis, solflor y nautilus. Se montan sobre la misma figura.
+    show:
+      picture:
+        file: ./kits.jpg
+        alt: { en: "Render of eight lamp figures in a row, each in a different armour.", es: "Render de ocho figuras lámpara en fila, cada una con otra armadura." }
+        note: { en: Render. CC BY-NC-SA 4.0., es: Render. CC BY-NC-SA 4.0. }
+    look: black
+  - title: { en: Lit for the first time, es: La primera luz }
+    text:
+      en: It stood up and lit on 24 December 2026. The camera was somewhere else.
+      es: Se puso de pie y encendió el 24 de diciembre de 2026. La cámara estaba en otro lado.
+    show:
+      footage: first-light
+      wanted: { en: "The switch clicks and the desk lights up.", es: "Suena el interruptor y se ilumina el escritorio." }
+credits:
+  en: Armour, crown and accessories by Olivaw. Remix of Dummy 13 by Gabriel Rosiak (soozafone), CC BY 4.0, and of the Dummy 13 GU10 Lamp Remix by SpaceKaseJase, CC BY-NC-SA 4.0, after Teseties. Parts changed. Not endorsed by them.
+  es: Armaduras, corona y accesorios de Olivaw. Remix de Dummy 13 de Gabriel Rosiak (soozafone), CC BY 4.0, y del Dummy 13 GU10 Lamp Remix de SpaceKaseJase, CC BY-NC-SA 4.0, a partir de Teseties. Piezas modificadas. Sin respaldo de ellos.

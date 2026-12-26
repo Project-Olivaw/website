@@ -1,0 +1,71 @@
+---
+import Still from '../../components/Still.astro';
+import { languageOf, languagePaths, speak } from '../../i18n';
+import Page from '../../layouts/Page.astro';
+import { allProjects } from '../../lib/projects';
+
+export const getStaticPaths = languagePaths;
+const speech = speak(languageOf(Astro.params.lang));
+const { t } = speech;
+const w = t.workshop;
+const projects = await allProjects();
+const of = (id: string) => projects.find((p) => p.id === id)!;
+const [potro, estel] = [of('potro'), of('estel')];
+const looks = [[estel, 'now'], [estel, 'apart'], [potro, 'now'], [potro, 'whole']] as const;
+---
+<Page {speech} title={w.title} description={w.description} path="workshop">
+  <section class="frame top">
+    <h1 class="arrive">{w.head}</h1>
+    <p class="arrive lead" style="--i:1">{w.intro}</p>
+  </section>
+
+  <section class="frame steps" aria-label={w.title}>
+    <ol>
+      {w.steps.map(([title, text], i) => (
+        <li>
+          <div class="shown print"><Still project={looks[i]![0]} look={looks[i]![1]} alt="" sizes="(min-width: 60rem) 50vw, 100vw" /></div>
+          <div class="words"><h2 class="rise">{title}</h2><p class="rise" style="--i:1">{text}</p></div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="black part">
+    <div class="frame two">
+      <h2 class="rise">{w.wordsHead}</h2>
+      <dl>{w.words.map(([word, text]) => <div class="rise"><dt>{word}</dt><dd>{text}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="part frame two">
+    <h2 class="rise">{w.openHead}</h2>
+    <div class="open"><p>{w.open}</p><a class="action" href="https://github.com/Project-Olivaw">{w.openAction}</a></div>
+  </section>
+
+  <section class="part frame two">
+    <h2 class="rise">{w.creditsHead}</h2>
+    <dl class="credits">{w.credits.map(([who, what]) => <div><dt>{who}</dt><dd>{what}</dd></div>)}</dl>
+  </section>
+</Page>
+<style>
+  .top { padding-block: clamp(2.5rem, 7vw, 6.5rem) clamp(1rem, 2vw, 2rem); display: grid; gap: 1.5rem; }
+  .lead { font-size: var(--medium); line-height: 1.4; }
+  ol { display: grid; gap: clamp(2rem, 5vw, 5rem); }
+  li { display: grid; gap: 1.25rem; align-items: center; }
+  .words { display: grid; gap: 1rem; }
+  .shown :global(img) { width: 100%; max-height: 78svh; object-fit: contain; }
+  .two { display: grid; gap: clamp(1.5rem, 3vw, 3rem); }
+  .black { padding-block: calc(var(--gap) * 0.6); }
+  dl { display: grid; gap: 1.4rem; }
+  dt { font: 800 var(--medium) / 1.15 var(--display); letter-spacing: -0.01em; }
+  dd { margin: 0; }
+  .credits { gap: 1rem; }
+  .open { display: grid; gap: 1.5rem; justify-items: start; }
+  @media (min-width: 60rem) {
+    li { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1rem, 3vw, 3rem); }
+    li:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    li:nth-child(even) .shown { order: 2; }
+    .two { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    dl:not(.credits) div, .credits div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem; align-items: baseline; }
+  }
+</style>

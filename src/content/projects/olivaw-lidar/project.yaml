@@ -1,0 +1,12 @@
+name: olivaw-lidar
+group: tools
+order: 21
+line:
+  en: Reads a SLAMTEC C1 lidar in pure Rust.
+  es: Lee un lidar SLAMTEC C1 en Rust puro.
+today:
+  en: Verified with the real sensor.
+  es: Verificado con el sensor real.
+checked: 2026-12-25
+repository: olivaw-lidar
+licence: MIT

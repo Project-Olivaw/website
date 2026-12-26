@@ -1,0 +1,233 @@
+@font-face {
+  font-family: 'Saira Expanded';
+  src: url('../assets/fonts/saira-expanded-800.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('../assets/fonts/source-sans-3.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+/* Stand-ins with the same width and height, so that nothing moves when the fonts arrive. */
+@font-face {
+  font-family: 'Saira Stand-in';
+  src: local('Arial Black'), local('Arial-Black'), local('Arial Bold');
+  size-adjust: 98%;
+  ascent-override: 116%;
+  descent-override: 45%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Source Stand-in';
+  src: local('Arial'), local('Helvetica Neue'), local('Roboto');
+  size-adjust: 93.5%;
+  ascent-override: 109%;
+  descent-override: 43%;
+  line-gap-override: 0%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--ground);
+  scroll-padding-top: 2rem;
+}
+body {
+  font: 400 var(--text) / 1.5 var(--body);
+  color: var(--ink);
+  background: var(--ground);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'kern', 'liga';
+}
+.black {
+  color: var(--ink);
+  background: var(--ground);
+}
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+img,
+video {
+  height: auto;
+}
+h1,
+h2,
+h3 {
+  font: 800 var(--large) / 1 var(--display);
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--huge);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+h3 {
+  font-size: var(--medium);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+p,
+dd {
+  text-wrap: pretty;
+}
+p {
+  max-width: 31em;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 0.09em;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
+}
+::selection {
+  background: var(--orange);
+  color: #000;
+}
+[hidden] {
+  display: none !important;
+}
+
+/* One frame for every page: the same margin on both sides, twelve columns inside. */
+.frame {
+  padding-inline: var(--edge);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 2rem);
+}
+.part {
+  padding-block: calc(var(--gap) / 2);
+}
+.soft {
+  color: var(--soft);
+}
+.note {
+  font-size: var(--small);
+  color: var(--soft);
+}
+.numbers {
+  font-variant-numeric: tabular-nums;
+}
+.hide {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  z-index: 10;
+  left: var(--edge);
+  top: -6rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--orange);
+  color: #000;
+}
+.skip:focus {
+  top: 1rem;
+}
+
+/* The two kinds of control: the one action, and the quiet switches of a showcase. */
+.action,
+.switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 2.9rem;
+  padding: 0.55rem 1.35rem;
+  border: 0;
+  border-radius: 0;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--quick),
+    color var(--quick),
+    transform 380ms var(--servo);
+}
+.action {
+  background: var(--orange);
+  color: #000;
+}
+.action:hover {
+  background: var(--ink);
+  color: var(--ground);
+}
+.switch {
+  background: var(--field);
+  color: var(--ink);
+}
+.switch:hover {
+  background: color-mix(in srgb, var(--ink) 18%, var(--field));
+}
+.switch[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--ground);
+}
+.action:active,
+.switch:active {
+  transform: scale(0.95);
+  transition-duration: var(--quick), var(--quick), 60ms;
+}
+.switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* A picture of a robot exists for both themes. The one that is not shown is lazy, so it is not even fetched. */
+.for-light {
+  display: var(--in-light);
+}
+.for-dark {
+  display: var(--in-dark);
+}
+
+/* A piece starts as a still picture. The canvas lies on top and takes over when it runs. */
+[data-piece] canvas {
+  opacity: 0;
+  transition: opacity 400ms;
+}
+[data-piece][data-live='yes'] canvas {
+  opacity: 1;
+}
+[data-piece]:not([data-live='yes']) .switches,
+[data-piece]:not([data-live='yes']) [data-only='live'] {
+  visibility: hidden;
+}

@@ -1,0 +1,25 @@
+---
+import Still from '../components/Still.astro';
+import { speak } from '../i18n';
+import Page from '../layouts/Page.astro';
+import { allProjects } from '../lib/projects';
+
+const speech = speak('en');
+const { t, to } = speech;
+const lost = (await allProjects()).find((p) => p.id === 'lazaro')!;
+---
+<Page {speech} title={t.lost.title} description={t.lost.text} path="404">
+  <section class="frame">
+    <div class="words">
+      <h1>{t.lost.head}</h1>
+      <p>{t.lost.text}</p>
+      <a class="action" href={to('projects')}>{t.lost.action}</a>
+    </div>
+    <Still project={lost} alt={t.project.still(lost.data.name)} sizes="(min-width: 60rem) 45vw, 90vw" />
+  </section>
+</Page>
+<style>
+  section { display: grid; gap: 2rem; padding-block: clamp(2.5rem, 7vw, 6.5rem); align-items: center; }
+  .words { display: grid; gap: 1.5rem; justify-items: start; }
+  @media (min-width: 60rem) { section { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+</style>

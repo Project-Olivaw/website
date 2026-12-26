@@ -1,0 +1,39 @@
+name: E.S.T.E.L.
+long:
+  en: Experimental Self-balancing Two-wheeled Electronic Lifeform.
+  es: "Experimental Self-balancing Two-wheeled Electronic Lifeform: forma de vida electrónica de dos ruedas que se equilibra sola."
+group: robots
+order: 3
+line:
+  en: A robot on two wheels that has to think all the time to stay up.
+  es: Un robot sobre dos ruedas que tiene que pensar todo el tiempo para no caerse.
+about:
+  en: Two stepper motors, a gyroscope and a loop that runs 250 times a second. The same body can be balanced by two different controllers, and the repository derives both from paper to code.
+  es: Dos motores paso a paso, un giroscopio y un lazo que corre 250 veces por segundo. El mismo cuerpo puede equilibrarse con dos controladores distintos, y el repositorio los deduce del papel al código.
+today:
+  en: Designed and simulated, shell included. It has not been built.
+  es: Diseñado y simulado, con carrocería. No se ha construido.
+checked: 2026-12-25
+stages: { designed: yes, simulated: yes, printed: no, built: no, moves: no }
+repository: estel
+licence: CERN-OHL-P-2.0
+credit: Based on E.S.T.E.L. by Juan Manuel Young Hoyos, Project Olivaw
+model: { az: 32, el: 10, tall: 244 }
+story:
+  - title: { en: Push it, es: Empújalo }
+    text:
+      en: The robot's equations and both of its controllers run in your browser. Push gently and it catches itself. Push too hard and it falls, as the real one would.
+      es: Las ecuaciones del robot y sus dos controladores corren en tu navegador. Empuja suave y se recupera. Empuja demasiado y se cae, como se caería el de verdad.
+    show: { showcase: push }
+    look: wide
+  - title: { en: Armour over a frame, es: Armadura sobre un chasis }
+    text:
+      en: Under the shell there is a plain frame that can balance on its own. The robot is tuned bare first and dressed later.
+      es: Debajo de la carrocería hay un chasis sencillo que puede equilibrarse solo. Primero se ajusta desnudo y después se viste.
+    show: { apart: true }
+    look: wide
+numbers:
+  - { value: 164 ms, what: { en: and a small lean has grown almost three times, es: y una inclinación pequeña ya creció casi tres veces }, from: calculated }
+  - { value: 250 Hz, what: { en: control loop, es: lazo de control }, from: calculated }
+  - { value: 0.33 N s, what: { en: the hardest push the bare robot survives, es: el empujón más fuerte que aguanta el robot sin carrocería }, from: simulated }
+  - { value: 1.45 kg, what: { en: with its shell, es: con carrocería }, from: calculated }

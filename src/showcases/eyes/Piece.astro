@@ -1,0 +1,38 @@
+---
+/** olivaw-eyes: one big pair and all twenty moods, dot for dot what the displays would get. */
+import type { Speech } from '../../i18n';
+import { MOODS } from './moods';
+
+interface Props { speech: Speech }
+const { speech: { t } } = Astro.props;
+---
+<div class="eyes" data-piece="eyes">
+  <div class="words frame"><slot /></div>
+  <div class="face black" aria-hidden="true">
+    <canvas data-at="left" width="128" height="64"></canvas>
+    <canvas data-at="right" width="128" height="64"></canvas>
+  </div>
+  <div class="moods frame" role="group" aria-label={t.eyes.label}>
+    {MOODS.map((mood, i) => (
+      <button type="button" data-mood={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+        <span class="small black" aria-hidden="true"><canvas width="128" height="64"></canvas><canvas width="128" height="64"></canvas></span>
+        {t.eyes.names[mood]}
+      </button>
+    ))}
+  </div>
+  <div class="frame sound"><label data-only="live"><input type="checkbox" data-at="sound" /> {t.eyes.sound}</label></div>
+</div>
+<style>
+  .eyes { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
+  canvas { image-rendering: pixelated; width: 100%; height: auto; }
+  .face { display: grid; grid-template-columns: 1fr 1fr; gap: 5%; padding: clamp(1.5rem, 5vw, 5rem) clamp(1.5rem, 12vw, 13rem); --ground: #000; }
+  .moods { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0.4rem; }
+  button { display: grid; gap: 0.45rem; padding: 0.4rem 0.4rem 0.55rem; border: 0; background: var(--field); color: var(--ink); font-size: 0.95rem; line-height: 1.2; text-align: left; cursor: pointer; transition: transform 380ms var(--servo), background-color var(--quick); }
+  button:hover { transform: translateY(-0.35rem); }
+  button:active { transform: scale(0.95); }
+  button[aria-pressed='true'] { background: var(--orange); color: #000; }
+  .small { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; padding: 0.5rem; --ground: #000; }
+  .sound label { display: inline-flex; gap: 0.6rem; align-items: center; min-height: 2.75rem; font-weight: 600; cursor: pointer; }
+  input { width: 1.4rem; height: 1.4rem; accent-color: var(--orange); }
+  @media (max-width: 60rem) { .moods { grid-template-columns: repeat(auto-fill, minmax(6.6rem, 1fr)); } }
+</style>
