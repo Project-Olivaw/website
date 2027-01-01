@@ -27,8 +27,14 @@ def first(rules, name, default=None):
     return next((v for k, v in rules if re.match(k, name)), default)
 
 
+BOUGHT = {"scr": "#9ea7b0", "ins": "#c99d3a", "brg": "#b7c0c8", "m2_": "#5d666f"}
+
+
 def colours(repo):
-    """The colour of a part, as the robot's assembly manual paints it."""
+    """The colour of a part, as the robot's assembly manual paints it. A robot without a manual yet gets its colours from
+    `colour` in models.toml, and grey where that says nothing."""
+    if not (repo / "docs/manual/tools/project.py").exists():
+        return lambda name: BOUGHT.get(name[:3], "#7d868f")
     sys.path.insert(0, str(repo / "docs/manual/tools"))
     for m in ("project", "kit_colors"):
         sys.modules.pop(m, None)
@@ -41,7 +47,7 @@ def colours(repo):
         for prefix, colour in project.COLORS:
             if name.startswith(prefix):
                 return kit.resolve(colour)
-        return {"scr": "#9ea7b0", "ins": "#c99d3a", "brg": "#b7c0c8", "m2_": "#5d666f"}.get(name[:3], "#7d868f")
+        return BOUGHT.get(name[:3], "#7d868f")
 
     return of
 

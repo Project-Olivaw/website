@@ -1,0 +1,22 @@
+title: { en: "The drawing walks", es: "El dibujo camina" }
+alt: { en: "A drawn animation, not a film. The scarab without its armour walks on six orange legs, three on the floor at a time, while a row of black gears turns.", es: "Una animación dibujada, no un video. El escarabajo sin armadura camina sobre seis patas naranjas, tres en el suelo a la vez, mientras gira una fila de engranajes negros." }
+kind: simulated
+filmed: '2027-01-01'
+seconds: 8
+width: 1600
+height: 900
+sound: false
+poster: ./poster.jpg
+files:
+  - file: 1080.av1.mp4
+    type: video/mp4; codecs="av01.0.08M.08"
+    height: 1080
+  - file: 1080.mp4
+    type: video/mp4; codecs="avc1.640028"
+    height: 1080
+  - file: 720.av1.mp4
+    type: video/mp4; codecs="av01.0.08M.08"
+    height: 720
+  - file: 720.mp4
+    type: video/mp4; codecs="avc1.640028"
+    height: 720

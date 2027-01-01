@@ -1,0 +1,22 @@
+title: { en: "One leg on its stand", es: "Una pata en su soporte" }
+alt: { en: "A drawn animation, not a film. A gear turns a red crank, and an orange leg on a grey stand swings. A line shows the path of the foot, flat along the floor and round through the air.", es: "Una animación dibujada, no un video. Un engranaje gira una manivela roja y una pata naranja se mueve sobre un soporte gris. Una línea muestra el camino del pie, plano por el suelo y curvo por el aire." }
+kind: simulated
+filmed: '2027-01-01'
+seconds: 8
+width: 1600
+height: 900
+sound: false
+poster: ./poster.jpg
+files:
+  - file: 1080.av1.mp4
+    type: video/mp4; codecs="av01.0.08M.08"
+    height: 1080
+  - file: 1080.mp4
+    type: video/mp4; codecs="avc1.640028"
+    height: 1080
+  - file: 720.av1.mp4
+    type: video/mp4; codecs="av01.0.08M.08"
+    height: 720
+  - file: 720.mp4
+    type: video/mp4; codecs="avc1.640028"
+    height: 720

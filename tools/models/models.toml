@@ -16,6 +16,12 @@ explode = [
   ["hull_battery_spacer", [0, 0, -46]], ["battery_tray", [0, 0, -72]], ["hull_chin", [0, 0, -92]], ["hull_keel", [0, 0, 0]],
 ]
 
+[scarab]
+repo = "scarab"
+step = ["hardware/cad/scarab-assembly.step"]
+drop = ["ins_", "m2_"]
+limit = [["scr", 90], ["brg", 160], ["crank_gear", 900], ["pinion", 500], ["ref_motor", 200], ["pcb_", 240], ["bat_", 160]]
+
 [buho]
 repo = "buho"
 step = ["hardware/cad/buho-assembly.step"]

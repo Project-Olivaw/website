@@ -1,0 +1,54 @@
+name: S.C.A.R.A.B.
+long:
+  en: Servoless Crank-Actuated Robotic Ambulatory Beetle.
+  es: "Servoless Crank-Actuated Robotic Ambulatory Beetle: un escarabajo que camina con manivelas y sin servos."
+group: robots
+order: 12
+line:
+  en: A six-legged walking scarab with no servos.
+  es: Un escarabajo de seis patas que camina sin servos.
+about:
+  en: One or two cheap yellow motors, gears and six printed linkages draw every step. Three legs carry it while the other three swing forward, half a turn apart. With a motor for each side it can also turn on the spot.
+  es: Uno o dos motores amarillos baratos, engranajes y seis mecanismos impresos dibujan cada paso. Tres patas lo cargan mientras las otras tres avanzan, a media vuelta de distancia. Con un motor por lado también gira sobre su sitio.
+today:
+  en: Designed, and it walks in simulation. Nothing is printed and nothing is built.
+  es: Diseñado, y camina en simulación. No hay nada impreso ni armado.
+checked: 2027-01-01
+stages: { designed: yes, simulated: yes, printed: no, built: no, moves: no }
+repository: scarab
+licence: CERN-OHL-P-2.0
+credit: Based on S.C.A.R.A.B. by Juan Manuel Young Hoyos, Project Olivaw
+model: { az: 38, el: 16 }
+story:
+  - title: { en: "Six legs, no servo", es: "Seis patas, ningún servo" }
+    text:
+      en: A line of gears turns six cranks. Each crank moves one leg through a small printed linkage, so the motors never have to know where a foot is. Scroll and it comes apart.
+      es: Una fila de engranajes hace girar seis manivelas. Cada manivela mueve una pata con un mecanismo impreso pequeño, así que los motores nunca necesitan saber dónde está un pie. Baja y se desarma.
+    show: { apart: true }
+    look: wide
+  - title: { en: "One turn of the crank, one step", es: "Una vuelta de manivela, un paso" }
+    text:
+      en: The foot draws a flat D. It goes along the floor, then back through the air. While it is on the floor the body rises and falls by 1.3 mm. A plain crank would lift it 18.9 mm at every step.
+      es: El pie dibuja una D acostada. Va por el suelo y vuelve por el aire. Mientras pisa, el cuerpo sube y baja 1.3 mm. Una manivela sola lo levantaría 18.9 mm en cada paso.
+    show: { footage: leg }
+    look: black
+  - title: { en: "Three feet, and three feet", es: "Tres pies, y tres pies" }
+    text:
+      en: Three legs carry it while the other three swing forward, half a turn apart. It always stands on a triangle. With a motor for each side, one side can walk backwards and it turns on the spot.
+      es: Tres patas lo cargan mientras las otras tres avanzan, a media vuelta de distancia. Siempre está parado sobre un triángulo. Con un motor por lado, un lado puede caminar hacia atrás y gira sobre su sitio.
+    show: { footage: walk }
+    look: black
+  - title: { en: First steps, es: Los primeros pasos }
+    text:
+      en: The day it walks on a table, the film goes here.
+      es: El día que camine sobre una mesa, el video irá aquí.
+    show:
+      footage: first-steps
+      wanted: { en: "The first steps on the table, from the side.", es: "Los primeros pasos sobre la mesa, de lado." }
+numbers:
+  - { value: "0", what: { en: servos, es: servos }, from: counted }
+  - { value: 87.5 mm, what: { en: walked for one turn of the cranks, es: caminados por cada vuelta de las manivelas }, from: calculated }
+  - { value: 1.3 mm, what: { en: the body rises and falls, es: sube y baja el cuerpo }, from: calculated }
+  - { value: 64 mm/s, what: { en: with two motors, es: con dos motores }, from: simulated }
+  - { value: "81", what: { en: printed pieces, es: piezas impresas }, from: counted }
+  - { value: 731 g, what: { en: with its battery, es: con su batería }, from: calculated }
