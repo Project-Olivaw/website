@@ -22,6 +22,26 @@ step = ["hardware/cad/scarab-assembly.step"]
 drop = ["ins_", "m2_"]
 limit = [["scr", 90], ["brg", 160], ["crank_gear", 900], ["pinion", 500], ["ref_motor", 200], ["pcb_", 240], ["bat_", 160]]
 
+[vigia]
+repo = "vigia"
+step = ["hardware/cad/vigia-assembly.step"]
+drop = ["ins_", "coin_"]
+limit = [["ref_wires", 500], ["pcb_s2_mini/gold", 420], ["pcb_s2_mini/lens", 260], ["pcb_display/gold", 240]]
+body = [["head_shell|face_plate|pcb_display|ref_plug|scr8_face|scr10_touch|ref_servo_pitch", "head"]]
+colour = [
+  ["fork|head_shell", "#f3f1ec"], ["deck|face_plate", "#2b2a28"], ["foot|ear_", "#f95b16"], ["sole", "#242322"],
+  [".*/mask_blue", "#1f4f9c"], [".*/gold", "#c9a23a"], [".*/lens", "#11141a"], [".*/screen", "#0c0d10"], [".*/shield", "#aab2b9"],
+  [".*/led", "#d8dde2"], [".*/smd", "#6b6258"], [".*/chip", "#1d1d1f"], [".*/plastic_black", "#1d1d1f"], [".*/plastic_white", "#eeeeea"],
+  [".*/plastic_ivory", "#d9c89a"], [".*/brass", "#c99d3a"], [".*/steel_dark", "#5d666f"], [".*/wrap_blue", "#2f62c4"],
+  ["ref_buzzer|ref_plug", "#1a1a1a"], ["ref_capacitor", "#26305a"], ["ref_wires", "#3a3a3d"],
+]
+explode = [
+  ["scr8_face", [88, 0, 46]], ["face_plate", [56, 0, 46]], ["pcb_display|ref_plug", [30, 0, 46]], ["ref_servo_pitch", [0, 0, 46]], ["head_shell", [-36, 0, 46]], ["scr10_touch", [-36, 0, 70]],
+  ["ear_left", [0, 42, 0]], ["m2_ear_left", [0, 60, 0]], ["ref_horn_pitch", [0, 24, 0]], ["ear_right", [0, -42, 0]], ["m2_ear_right", [0, -60, 0]],
+  ["ref_wires", [-26, 0, 14]], ["fork", [0, 0, 0]], ["deck", [0, 0, -30]], ["pcb_s2_mini|ref_buzzer|ref_capacitor", [0, 0, -52]],
+  ["foot", [0, 0, -74]], ["sole", [0, 0, -90]], ["scr10_foot", [0, 0, -110]],
+]
+
 [buho]
 repo = "buho"
 step = ["hardware/cad/buho-assembly.step"]

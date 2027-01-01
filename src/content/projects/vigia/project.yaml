@@ -1,0 +1,62 @@
+name: V.I.G.Í.A.
+long:
+  en: Visual Indicator that Glances, Informs and Alerts. A vigía is the lookout of a ship.
+  es: "Visual Indicator that Glances, Informs and Alerts. El vigía es quien mira desde lo alto del barco y avisa."
+group: robots
+order: 13
+line:
+  en: A very small desk buddy that nods when your computer has news. One servo, one display, one cable.
+  es: Un compañero de escritorio muy pequeño que asiente cuando tu computador tiene noticias. Un servo, una pantalla, un cable.
+about:
+  en: It looks up when a program needs you, bows over its work while something runs, and nods when it is done. It is the small sibling of B.U.H.O. and runs the same software, built for a body with one joint. A weekend of printing and an evening of wiring.
+  es: Levanta la mirada cuando un programa te necesita, se inclina sobre su trabajo mientras algo corre y asiente cuando termina. Es el hermano pequeño de B.U.H.O. y usa el mismo software, compilado para un cuerpo con una sola articulación. Un fin de semana de impresión y una tarde de cables.
+today:
+  en: Designed, and its software runs with a simulated body. Nothing is printed and nothing is wired.
+  es: Diseñado, y su software funciona con un cuerpo simulado. No hay nada impreso ni cableado.
+checked: 2027-01-01
+stages: { designed: yes, simulated: yes, printed: no, built: no, moves: no }
+repository: vigia
+licence: CERN-OHL-P-2.0
+credit: Based on V.I.G.I.A. by Juan Manuel Young Hoyos, Project Olivaw
+model: { az: 32, el: 12 }
+story:
+  - title: { en: One joint, es: Una sola articulación }
+    text:
+      en: A small servo sits inside the head and holds on to the left arm. On the right the head turns on a printed pin. That is the whole mechanism, and all it does is nod. Scroll and it comes apart.
+      es: Un servo pequeño va dentro de la cabeza y se agarra del brazo izquierdo. A la derecha la cabeza gira sobre un pasador impreso. Ese es todo el mecanismo, y lo único que hace es asentir. Baja y se desarma.
+    show: { apart: true }
+    look: wide
+  - title: { en: What a nod says, es: Lo que dice un gesto }
+    text:
+      en: Programs say what happened, for example "done" or "needs you". The robot decides how that looks. An icon and a number share its one display. It says that something happened, never what it was about.
+      es: Los programas dicen qué pasó, por ejemplo "terminado" o "te necesita". El robot decide cómo se ve. Un icono y un número comparten su única pantalla. Dice que algo pasó, nunca de qué se trataba.
+    show:
+      picture:
+        file: ./states.jpg
+        alt: { en: "The simulated robot in eight states: nothing to do, busy, needs you twice, a message, done, failed and asleep.", es: "El robot simulado en ocho estados: nada que hacer, ocupado, te necesita dos veces, un mensaje, terminado, falló y dormido." }
+        note: { en: Renders from its simulator., es: Renders de su simulador. }
+    look: wide
+  - title: { en: "The owl's software, a smaller body", es: "El software del búho, un cuerpo más pequeño" }
+    text:
+      en: It has no software of its own. The mind, the firmware and the program on the computer are B.U.H.O.'s, built for a body with one joint and one display. What the owl learns, this one can do the same day.
+      es: No tiene software propio. La mente, el firmware y el programa del computador son los de B.U.H.O., compilados para un cuerpo con una articulación y una pantalla. Lo que el búho aprende, este lo puede hacer el mismo día.
+    show:
+      picture:
+        file: ./poses.jpg
+        alt: { en: "Three renders of the robot from the side: the head bowed while it sleeps, level when idle, and raised when it asks for you.", es: "Tres renders del robot de lado: la cabeza inclinada cuando duerme, nivelada en reposo y levantada cuando te llama." }
+        note: { en: "Renders of the drawing, not photographs.", es: "Renders del dibujo, no fotografías." }
+    look: wide
+  - title: { en: The first nod, es: El primer gesto }
+    text:
+      en: The day it nods on a desk, the film goes here.
+      es: El día que asienta sobre un escritorio, el video irá aquí.
+    show:
+      footage: first-nod
+      wanted: { en: "The first nod on the desk, when a program asks for you.", es: "El primer gesto sobre el escritorio, cuando un programa te llama." }
+numbers:
+  - { value: 77 mm, what: { en: tall, es: de alto }, from: calculated }
+  - { value: "1", what: { en: "servo, one display, one cable", es: "servo, una pantalla, un cable" }, from: counted }
+  - { value: "8", what: { en: printed pieces, es: piezas impresas }, from: counted }
+  - { value: 5 h 6 min, what: { en: of printing in 4 beds, es: de impresión en 4 camas }, from: calculated }
+  - { value: 154 g, what: { en: with six coins in its foot, es: con seis monedas en el pie }, from: calculated }
+  - { value: 20 ms, what: { en: between two decisions, es: entre dos decisiones }, from: calculated }

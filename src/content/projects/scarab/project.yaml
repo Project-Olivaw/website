@@ -49,6 +49,7 @@ numbers:
   - { value: "0", what: { en: servos, es: servos }, from: counted }
   - { value: 87.5 mm, what: { en: walked for one turn of the cranks, es: caminados por cada vuelta de las manivelas }, from: calculated }
   - { value: 1.3 mm, what: { en: the body rises and falls, es: sube y baja el cuerpo }, from: calculated }
-  - { value: 64 mm/s, what: { en: with two motors, es: con dos motores }, from: simulated }
+  - { value: 64 mm/s, what: { en: "the steering version, a motor for each side", es: "la versión que gira, un motor por lado" }, from: simulated }
+  - { value: 50 mm/s, what: { en: "the simple version, both motors on one line of gears", es: "la versión sencilla, los dos motores en una sola fila de engranajes" }, from: simulated }
   - { value: "81", what: { en: printed pieces, es: piezas impresas }, from: counted }
   - { value: 731 g, what: { en: with its battery, es: con su batería }, from: calculated }
